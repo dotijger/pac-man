@@ -11,8 +11,8 @@ class ManagerError(Exception):
 
 class SceneManager():
 
-    def __init__(self, first: Scene) -> None:
-        self.stack: list[Scene] = [first]
+    def __init__(self) -> None:
+        self.stack: list[Scene] = []
         self.pending: list[Callable[[], None]] = []
 
     @property
