@@ -13,7 +13,7 @@ class SceneManager():
 
     def __init__(self, first: Scene) -> None:
         self.stack: list[Scene] = [first]
-        self.pending: list[tuple[int, Scene | None]] = []
+        self.pending: list[Callable[[], None]] = []
 
     @property
     def is_empty(self) -> bool:
