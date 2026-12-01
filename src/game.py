@@ -16,6 +16,7 @@ class GameEngine():
 
     def run(self) -> None:
         self.manager._push(MenuScene(self.manager))
+        self.manager.current.draw(self.screen)
         while not self.manager.is_empty:
             dt = self.clock.tick(60)
             for event in pg.event.get():
