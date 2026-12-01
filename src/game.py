@@ -25,4 +25,4 @@ class GameEngine():
             self.manager.current.update(dt)
             self.manager.current.draw(self.screen)
             pg.display.flip()
-            manager.apply_pending()
+            self.manager.apply_pending()
