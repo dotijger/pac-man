@@ -9,7 +9,7 @@ class UIConfig:
     margin: int = 48
     top: int = 72
     gap: int = 48
-    panel_width: int = 240
+    panel_width: int = 294
     tile: int = 32
     frame: int = 12
     panel_left: bool = True
