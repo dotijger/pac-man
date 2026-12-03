@@ -248,31 +248,3 @@ def language_rows(theme, settings) -> list[ButtonRow]:
     rows.append(ButtonRow([SceneButton('BACK', theme, 'main_menu')]))
     return rows
 
-class ButtonGroup:
-
-    def __init__(self,
-                 buttons: list[Button],
-                 audio: ...,
-                 scene: Scene,
-                 ) -> None:
-        self.buttons: list[tuple[str, Button]] = [(b.label, b) for b in buttons]
-        self.audio: ... = audio
-        self.scene: Scene = scene
-        self.index: int = 0
-        self.mouse: bool = True
-        self.selected: str | None = None
-        self.focus: bool = False
-
-    def handle_event(self, event: pg.event.Event) -> None:
-        if e.type == pg.KEYDOWN:
-            if self.mouse:
-                if not self.selected:
-                    self.buttons[self.index][1].focused = True
-                    self.selected = self.buttons[self.index][0]
-                    self.audio.play('ui_select')
-                if self.selected:
-                    if e.type == pg.K_RETURN:
-                        transition = self.scene.buttons[self.selected]
-                        
-
-
