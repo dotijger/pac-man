@@ -1,5 +1,6 @@
-from .graphics import Image, load_image
-from .error import AssetError
+from src.graphics import Image, load_image
+from src.error import AssetError
+from src.utils import Text
 
 from pathlib import Path
 
@@ -17,6 +18,9 @@ EYES = ['eyes_n.png', 'eyes_e.png', 'eyes_s.png', 'eyes_w.png']
 ITEMS = ['heart.png', 'pellet.png', 'power_pellet.png']
 ALL = TILES + PACMAN + GHOST + EYES + ITEMS
 
+FONT_PATH = 'fonts/PressStart2P.ttf'
+TEXT_PATH = 'texts/game_text.csv'
+
 
 class Assets:
     def __init__(self, p: Path) -> None:
@@ -31,6 +35,8 @@ class Assets:
                 }
         self.player: dict[str, list[Image]] = self._load_player(
                 PACMAN_N, PACMAN_E, PACMAN_S, PACMAN_W, PACMAN_DEATH)
+        self.font: str = FONT_PATH
+        self.text: Text = Text(TEXT_PATH)  # raises AssetError if incorrect
 
     def _check_assets(self) -> None:
         if not self.folder.is_dir():
@@ -39,6 +45,11 @@ class Assets:
         if missing:
             raise AssetError(
                     f"Missing in {self.folder}: {', '.join(missing)}")
+        if (
+            not (self.folder / FONT_PATH).is_file()
+            or (self.folder / FONT_PATH).suffix != '.ttf'
+        ):
+            raise AssetError(f"{FONT_PATH} is not a valid font path.")
 
     def _load(self, file: str) -> Image:
         return load_image(self.folder / file)
