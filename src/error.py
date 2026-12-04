@@ -1,3 +1,6 @@
+class AssetError(Exception):
+    pass
+
 class UIError(Exception):
     pass
 
