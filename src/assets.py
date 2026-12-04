@@ -11,11 +11,12 @@ PACMAN_S = [f'pac_{i}_s.png' for i in range(4)]
 PACMAN_W = [f'pac_{i}_w.png' for i in range(4)]
 PACMAN_DEATH = [f"death_{i}.png" for i in range(7)]
 PACMAN = PACMAN_N + PACMAN_E + PACMAN_S + PACMAN_W + PACMAN_DEATH
-GHOST = ['ghost_n.png', 'ghost_e.png', 'ghost_s.png', 'assets/ghost_w.png',
-        'ghost_scared0.png', 'ghost_scared1.png']
+GHOST = ['ghost_n.png', 'ghost_e.png', 'ghost_s.png', 'ghost_w.png',
+         'ghost_scared0.png', 'ghost_scared1.png']
 EYES = ['eyes_n.png', 'eyes_e.png', 'eyes_s.png', 'eyes_w.png']
 ITEMS = ['heart.png', 'pellet.png', 'power_pellet.png']
 ALL = TILES + PACMAN + GHOST + EYES + ITEMS
+
 
 class Assets:
     def __init__(self, p: Path) -> None:
@@ -31,7 +32,7 @@ class Assets:
         self.player: dict[str, list[Image]] = self._load_player(
                 PACMAN_N, PACMAN_E, PACMAN_S, PACMAN_W, PACMAN_DEATH)
 
-    def _check_assets(self) -> None: 
+    def _check_assets(self) -> None:
         if not self.folder.is_dir():
             raise AssetError(f"Asset folder not found: {self.folder}")
         missing = [n for n in ALL if not (self.folder / n).is_file()]
@@ -61,6 +62,3 @@ class Assets:
                 'west': west,
                 'death': death,
                 }
-
-        
-
