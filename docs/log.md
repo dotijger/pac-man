@@ -1,0 +1,35 @@
+01-12-2026
+
+ODIN
+- base 'backend' (but actually more base for game engine / scene setup)
+    - class Scene, class SceneManager, game.py barebones (class GameEngine with a simple __init__ and run() that
+    will need to be heavily edited as codebase grows)
+- started on parsing
+
+02-12-2026
+
+ODIN
+- work on button UI objects, buttonrow, panel objects
+- a lot of work on how to calculate the layout of the window, pixels,
+dimensions, etc. both research, trial error in tiled (program) as well as rewriting
+dataclasses (that hold pg.Rect objects for all the different panels)
+
+TOGETHER
+- meeting on campus on design and ideas on project
+
+03-12-2026
+
+ODIN
+- clock.py (simple Clock object for game engine loop functionality)
+- error.py (simple pacman project errors)
+- graphics module (class Display that 'wraps' pygame functions so use of pygame is 
+transparent and comparison to MLX is easy for evaluations)
+
+
+04-12-2026
+
+ODIN
+- text.py (class Text for language support / flexible in game text editing)
+- assets (mainly assets.py, as well as organizing and prepping images to be used -- flipping pngs and pre-slicing
+as functionality pygame has been significantly reduced due to new project constraint)
+- wrote a __main__.py on dev/main as an entry point for the program, for future development / testing 
