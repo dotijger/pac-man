@@ -26,6 +26,7 @@ class Entity(sprite.Sprite, ABC):
 
     def __init__(self, coords: math.Vector2) -> None:
         sprite.Sprite.__init__(self, self.containers)
+        self.draw()
         self.image = self.images[0]
         self.rect = self.image.get_rect()
         self.coords = coords
@@ -38,6 +39,8 @@ class Entity(sprite.Sprite, ABC):
     def collision(self, other: Entity) -> None:
         pass
 
+    def draw(self):
+        pass
 
 class Moveable_Entity(Entity):
     coords: math.Vector2
