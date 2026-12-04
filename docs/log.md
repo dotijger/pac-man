@@ -32,5 +32,5 @@ ODIN
 - text.py (class Text for language support / flexible in game text editing)
 - assets (mainly assets.py, as well as organizing and prepping images to be used -- flipping pngs and pre-slicing
 as functionality pygame has been significantly reduced due to new project constraint, also writing
-down all text keys and producing game_text.csv with help of claude)
+down all text keys and subsequently producing game_text.csv with help of claude)
 - wrote a __main__.py on dev/main as an entry point for the program, for future development / testing 
