@@ -5,17 +5,19 @@ from src.utils import Text
 from pathlib import Path
 
 
-TILES = [f"maze_{i}.png" for i in range(16)]
-PACMAN_N = [f'pac_{i}_n.png' for i in range(4)]
-PACMAN_E = [f'pac_{i}_e.png' for i in range(4)]
-PACMAN_S = [f'pac_{i}_s.png' for i in range(4)]
-PACMAN_W = [f'pac_{i}_w.png' for i in range(4)]
-PACMAN_DEATH = [f"death_{i}.png" for i in range(7)]
+TILES = [f"images/maze_{i}.png" for i in range(16)]
+PACMAN_N = [f'images/pac_{i}_n.png' for i in range(4)]
+PACMAN_E = [f'images/pac_{i}_e.png' for i in range(4)]
+PACMAN_S = [f'images/pac_{i}_s.png' for i in range(4)]
+PACMAN_W = [f'images/pac_{i}_w.png' for i in range(4)]
+PACMAN_DEATH = [f"images/death_{i}.png" for i in range(7)]
 PACMAN = PACMAN_N + PACMAN_E + PACMAN_S + PACMAN_W + PACMAN_DEATH
-GHOST = ['ghost_n.png', 'ghost_e.png', 'ghost_s.png', 'ghost_w.png',
-         'ghost_scared0.png', 'ghost_scared1.png']
-EYES = ['eyes_n.png', 'eyes_e.png', 'eyes_s.png', 'eyes_w.png']
-ITEMS = ['heart.png', 'pellet.png', 'power_pellet.png']
+GHOST = ['images/ghost_n.png', 'images/ghost_e.png', 'images/ghost_s.png',
+         'images/ghost_w.png', 'images/ghost_scared0.png',
+         'images/ghost_scared1.png']
+EYES = ['images/eyes_n.png', 'images/eyes_e.png',
+        'images/eyes_s.png', 'images/eyes_w.png']
+ITEMS = ['images/heart.png', 'images/pellet.png', 'images/power_pellet.png']
 ALL = TILES + PACMAN + GHOST + EYES + ITEMS
 
 FONT_PATH = 'fonts/PressStart2P.ttf'
