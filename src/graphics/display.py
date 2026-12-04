@@ -1,0 +1,112 @@
+"""Module that wraps all allowed pygame functions to make 
+the use of pygame graphical library transparent and comparison to MLX
+easier to evaluate."""
+
+import pygame as pg
+
+Surface = pg.Surface
+LW, LH = 640, 360
+
+
+class Display:
+
+    def __init__(self, title: str) -> None:
+        """Init both intializes pg.display and starts a window.
+
+        1)
+        Initializes the only modules of pygame necessary to run the game.
+        As MLX is visual only, only display modules are initialized.
+        MLX equivalent: mlx_init.
+
+        2)
+        Opens the display screen. Computes scale based on desktop size
+        and logical w / h (passed as arguments).
+        MLX equivalent: mlx_new_window"""
+        pg.display.init()
+        self._title = title
+        self._clicks: list[tuple[int, int]] = []
+        self._keys: list[pg.event.Event]
+        self.quit: bool = False
+        
+        dw, dh = self.get_desktop_size()
+        scale = dw / LW
+        pg.display.set_title(title)
+        self._screen = pg.display.set_mode(LW * scale, LH * scale)
+
+    def _convert_scale(self, pos: tuple[int, int]) -> tuple[int, int]:
+        """Converts given position to logical scale equivalent"""
+        x, y = pos
+        return (x // self._scale, y // self._scale)
+
+
+    def get_desktop_size(self) -> tuple[int, int]:
+        """Returns the desktop size of the user, used
+        if scale is set to auto in config.json.
+
+        MLX equivalent: mlx_get_screen_size"""
+        resolutions: list[tuple[int, int]] = [
+                (640, 360),
+                (1280, 720),
+                (1920, 1080),
+                (2560, 1440),
+                ]
+        dx, dy = pg.display.get_desktop_sizes()[0]
+        best = resolutions[0]
+        for x, y in resolutions:
+            if x <= dx and y <= dy:
+                best = (x, y)
+        return best
+
+
+    def draw(self, image: Surface, x: int, y: int) -> None:
+        """MLX equivalent: mlx_put_image_to_window"""
+        self._screen.blit(image, (x * self._scale, y * self._scale))
+
+
+    def clear(self) -> None:
+        """MLX equivalent: mlx_clear_window"""
+        self._screen.fill((0, 0, 0))
+
+
+    def flip(self) -> None:
+        """MLX equivalent: mlx_do_sync"""
+        pg.display.flip()
+    
+    
+    def get_events(self) -> None:
+        """Gets all events once per loop,
+
+        MLX equivalent: mlx_hook, mlx_mouse_hook"""
+        self._keys.clear()
+        self._clicks.clear()
+        for e in pg.event.get():
+            if e.type == pg.QUIT:
+                self.quit = True
+            elif e.type == pg.KEYDOWN:
+                self._keys.append(e)
+            elif e.type == pg.MOUSEBUTTONDOWN and e.button == 1:
+                self._clicks.append(self._convert_scale(e.pos))
+
+
+    def key_events(self) -> list[pg.event.Event]:
+        """Returns all key events"""
+        return self._keys
+
+
+    def click_events(self) -> list[tuple[int, int]]:
+        """Returns all click events"""
+        return self._clicks
+    
+
+    def mouse_pos(self) -> tuple[int, int]:
+        """Converts mouse position according to selected scale.
+
+        MLX equivalent: mlx_mouse_get_pos"""
+        return self._convert_scale(pg.mouse.get_pos())
+
+
+    def quit(self) -> None:
+        """Ends pygame display session.
+
+        MLX equivalent: mlx_release"""
+        pg.display.quit()
