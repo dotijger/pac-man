@@ -1,0 +1,27 @@
+key,en,nl,fr,es,de
+menu_start,Start game,Spel starten,Jouer,Iniciar partida,Spiel starten
+menu_settings,Settings,Instellingen,Options,Opciones,Optionen
+menu_how_to,How to play,Speluitleg,Comment jouer,Cómo jugar,Anleitung
+menu_scoreboard,High scores,Topscores,Meilleurs scores,Puntuaciones,Bestenliste
+menu_quit,Quit,Afsluiten,Quitter,Salir,Beenden
+settings_audio,Audio,Geluid,Son,Sonido,Ton
+settings_cheats,Cheats,Cheats,Triche,Trucos,Cheats
+settings_language,Language,Taal,Langue,Idioma,Sprache
+cheats_frozen_ghosts,Frozen ghosts,Bevroren spoken,Fantômes figés,Fantasmas congelados,Eingefrorene Geister
+cheats_invincibility,Invincibility,Onkwetsbaarheid,Invincibilité,Invencibilidad,Unverwundbarkeit
+cheats_speed,Increased speed,Extra snelheid,Vitesse accrue,Más velocidad,Mehr Tempo
+lang_en,English,English,English,English,English
+lang_nl,Nederlands,Nederlands,Nederlands,Nederlands,Nederlands
+lang_fr,Français,Français,Français,Français,Français
+lang_es,Español,Español,Español,Español,Español
+lang_de,Deutsch,Deutsch,Deutsch,Deutsch,Deutsch
+pause_resume,Back to game,Terug naar het spel,Reprendre la partie,Volver al juego,Zurück zum Spiel
+pause_quit_menu,Quit to menu,Terug naar hoofdmenu,Quitter la partie,Salir al menú principal,Zurück zum Hauptmenü
+pause_quit_desktop,Quit to desktop,Spel afsluiten,Quitter le jeu,Salir del juego,Spiel beenden
+scoreboard_title,High scores,Topscores,Meilleurs scores,Mejores puntuaciones,Bestenliste
+gameover_title,Game Over,Game over,Game Over,Fin de la partida,Game Over
+win_title,You Win!,Gewonnen!,Victoire !,¡Has ganado!,Gewonnen!
+enter_name,Enter your name:,Voer je naam in:,Entrez votre nom :,Introduce tu nombre:,Name eingeben:
+common_on,On,Aan,Oui,Sí,An
+common_off,Off,Uit,Non,No,Aus
+common_back,Back,Terug,Retour,Volver,Zurück
