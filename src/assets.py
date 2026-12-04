@@ -18,11 +18,6 @@ ITEMS = ['heart.png', 'pellet.png', 'power_pellet.png']
 ALL = TILES + PACMAN + GHOST + EYES + ITEMS
 
 class Assets:
-    tiles: list[Image] = []
-    pacman: dict[str, list[Image]] = {}
-    ghost: dict[str, Image] = {}
-    items: dict[str, Image] = {}
-
     def __init__(self, p: Path) -> None:
         self.folder = p
         self._check_assets()
@@ -45,7 +40,7 @@ class Assets:
                     f"Missing in {self.folder}: {', '.join(missing)}")
 
     def _load(self, file: str) -> Image:
-        return load_image(str(self.folder / file))
+        return load_image(self.folder / file)
 
     def _load_player(self,
                      n: list[str],
