@@ -1,3 +1,7 @@
+class HighScoreError(Exception):
+    pass
+
+
 class AssetError(Exception):
     pass
 
