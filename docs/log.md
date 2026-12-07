@@ -34,3 +34,11 @@ ODIN
 as functionality pygame has been significantly reduced due to new project constraint, also writing
 down all text keys and subsequently producing game_text.csv with help of claude)
 - wrote a __main__.py on dev/main as an entry point for the program, for future development / testing 
+
+
+07-12-2026
+
+ODIN
+- wrote highscore class
+- wrote parse_config and GameConfig
+- started on textrenderer concept, had to change a few paths in assets.py
