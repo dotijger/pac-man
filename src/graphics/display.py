@@ -27,11 +27,16 @@ class Display:
         self._clicks: list[tuple[int, int]] = []
         self._keys: list[pg.event.Event]
         self.quit: bool = False
-        
+       
         dw, dh = self.get_desktop_size()
-        scale = dw / LW
+        scale = min(dw // LW, dh // LH)
+        if scale < 1:
+            scale = 1
         pg.display.set_title(title)
         self._screen = pg.display.set_mode(LW * scale, LH * scale)
+
+        from src.graphics.text import TextRenderer
+        self.text_render: TextRenderer = TextRenderer(scale)
 
     def _convert_scale(self, pos: tuple[int, int]) -> tuple[int, int]:
         """Converts given position to logical scale equivalent"""

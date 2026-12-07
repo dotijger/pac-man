@@ -4,6 +4,9 @@ from src.utils import Text
 
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent.parent
+ASSETS = ROOT / "assets"
+IMAGES = ASSETS / "images"
 
 TILES = [f"images/maze_{i}.png" for i in range(16)]
 PACMAN_N = [f'images/pac_{i}_n.png' for i in range(4)]
@@ -20,6 +23,7 @@ EYES = ['images/eyes_n.png', 'images/eyes_e.png',
 ITEMS = ['images/heart.png', 'images/pellet.png', 'images/power_pellet.png']
 ALL = TILES + PACMAN + GHOST + EYES + ITEMS
 
+ABS_FONT_PATH = ASSETS / 'fonts' / 'PressStart2P.ttf'
 FONT_PATH = 'fonts/PressStart2P.ttf'
 TEXT_PATH = 'texts/game_text.csv'
 
@@ -38,7 +42,7 @@ class Assets:
         self.player: dict[str, list[Image]] = self._load_player(
                 PACMAN_N, PACMAN_E, PACMAN_S, PACMAN_W, PACMAN_DEATH)
         self.font: str = FONT_PATH
-        self.text: Text = Text(TEXT_PATH)  # raises AssetError if incorrect
+        self.text: Text = Text(self.folder / TEXT_PATH)  # raises AssetError if incorrect
 
     def _check_assets(self) -> None:
         if not self.folder.is_dir():
