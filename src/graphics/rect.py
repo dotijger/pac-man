@@ -13,3 +13,9 @@ class Rect:
     def move(self, dx: int, dy: int):
         self.x += dx
         self.y += dy
+
+    def __iter__(self):
+        return iter(((self.x, self.y),
+                     (self.x,  self.y + self.h),
+                     (self.x + self.w,  self.y),
+                     (self.x + self.w,  self.y + self.h)))
