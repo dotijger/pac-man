@@ -11,6 +11,7 @@ from pygame import surfarray
 import numpy as np
 from enum import Enum
 
+from dataclasses import dataclass
 
 class Game_Layer(Enum):
     EMPTY_SPACE = 0
@@ -28,7 +29,7 @@ class Game_Object(ABC):
     layer: Game_Layer = Game_Layer.UI
     position: Vector2
 
-    def __init__(self, img: pg.Surface, pos: tuple[int, int]) -> None:
+    def __init__(self, img: pg.Surface, pos: Vector2) -> None:
         self.image = img
         self.pos = pos
         self.array:np.ndarray = np.where(
@@ -71,7 +72,7 @@ class Moveable(ABC):
     def change_direction(self, new_direction: Vector2):
         self.direction = new_direction
 
-    def move(self, position: tuple[int, int]) -> tuple[float, float]:
+    def move(self, position: Vector2) -> tuple[float, float]:
         x, y = position
         dx, dy = self.direction
         return(x + (dx * self._speed), y + (dy * self._speed))
@@ -81,23 +82,84 @@ class Moveable(ABC):
         self.direction = (-dx, -dy)
 
 
+@dataclass
+class Cell():
+    pos: Vector2
+    distance: float
+    steps: int
+    parent: Cell | None = None
+
+    def get_weight(self):
+        return int(self.distance + self.steps)
+
 class Navigator(ABC, BaseModel):
     scene: Map_Scene
-    cur_pos: tuple[int, int]
-    path: list[tuple[int, int]] = []
+    cur_pos: Vector2
+    path: list[Vector2] = []
+    weigthed_cells: dict[Vector2, Cell] = {}
+    travelled_cells: list[Vector2] = []
 
-    def walk_path(self, pos: tuple[int, int], target: tuple[int, int]) -> tuple[int, int]:
+    def walk_path(self, pos: Vector2, target: Vector2) -> Vector2:
         if not target in self.path:
             self.find_path(pos, target)
         x, y = pos
         dx, dy = self.path.pop()
-        return (dx - x, dy - y)
+        return Vector2(dx - x, dy - y)
 
-    def find_path(self, pos: tuple[int, int], target: tuple[int, int]):        
-        value = self.scene.map
+    def find_path(self, pos: Vector2, dest: Vector2):
+        if pos == dest:
+            return
+        cell = Cell(pos, pos.distance_to_other(dest), 0)
+        while not dest in self.weigthed_cells:
+            self.travelled_cells.append(cell.pos)
+            self.add_neighbours(cell, dest)
+            cell = sorted(self.weigthed_cells.values(),
+                            key=lambda cell: cell.get_weight())[0]
+            self.weigthed_cells.pop(cell.pos)
+        self.build_path(self.weigthed_cells[dest])
 
-    def get_neighbours(self, pos: tuple[int, int]):
-        
+    def build_path(self, dest: Cell):
+        self.path.clear()
+        cell: Cell | None = dest
+        while cell:
+            self.path.append(cell.pos)
+            cell = cell.parent
+        self.path.reverse()
+
+    def check_and_store_cell(self, cell: Cell | None, dest: Vector2, new_coords: Vector2):
+        if new_coords in self.travelled_cells:
+            return
+        distance = new_coords.distance_to_other(dest)
+        if cell:
+            steps = cell.steps + 1
+            parent = cell
+        else:
+            steps = 0
+            parent = None
+        if new_coords in self.weigthed_cells.keys():
+            new_cell = self.weigthed_cells[new_coords]
+            if new_cell.get_weight() > (distance + steps):
+                new_cell.distance = distance
+                new_cell.steps = steps
+                new_cell.parent = parent
+        else:
+            self.weigthed_cells[new_coords] = Cell(new_coords, distance, steps, parent)
+
+    def add_neighbours(self, cell: Cell, dest: Vector2):
+        x, y = dest
+        cell_value = self.scene.map[y][x]
+        if not cell_value >> 0 & 1:
+            new_coords = Vector2(x, y - 1)
+            self.check_and_store_cell(cell, dest, new_coords)
+        if not cell_value >> 1 & 1:
+            new_coords = Vector2(x + 1, y)
+            self.check_and_store_cell(cell, dest, new_coords)
+        if not cell_value >> 2 & 1:
+            new_coords = Vector2(x, y + 1)
+            self.check_and_store_cell(cell, dest, new_coords)
+        if not cell_value >> 3 & 1:
+            new_coords = Vector2(x - 1, y)
+            self.check_and_store_cell(cell, dest, new_coords)
 
 
 class Ghost(Game_Object, Moveable):
@@ -112,9 +174,3 @@ class Pac_Man(Game_Object, Moveable):
 
     def handle_event(self, event: pg.Event):
         pass
-
-if __name__ == "__main__":
-    test_surface = pg.Surface((20,20))
-    pg.draw.circle(test_surface, "green", (10,10), 5)
-    test = Ui_Object(test_surface, (0,0))
-    test.print_array()
