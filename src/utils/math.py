@@ -11,3 +11,6 @@ class Vector2():
 
     def __iter__(self):
         return iter((self.x, self.y))
+
+    def __repr__(self) -> str:
+        return(f"{tuple((self.x, self.y))}")
