@@ -3,6 +3,7 @@ from typing import Any, Protocol
 from pydantic import BaseModel, model_validator
 from src.graphics.rect import Rect
 from src.scene.base import Scene
+from src.utils.math import Vector2
 
 import pygame as pg
 import pygame.gfxdraw as draw
@@ -25,7 +26,7 @@ class Map_Scene(Protocol):
 
 class Game_Object(ABC):
     layer: Game_Layer = Game_Layer.UI
-    position: tuple[int, int] = (0, 0)
+    position: Vector2
 
     def __init__(self, img: pg.Surface, pos: tuple[int, int]) -> None:
         self.image = img
@@ -65,9 +66,9 @@ class Collectible_Object(Game_Object):
 
 class Moveable(ABC):
     _speed: float = 0.1
-    _direction: tuple[int, int] = (0, 0)
+    _direction: Vector2
 
-    def change_direction(self, new_direction: tuple[int, int]):
+    def change_direction(self, new_direction: Vector2):
         self.direction = new_direction
 
     def move(self, position: tuple[int, int]) -> tuple[float, float]:
