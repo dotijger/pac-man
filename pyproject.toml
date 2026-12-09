@@ -8,6 +8,7 @@ dependencies = [
     "mazegen",
     "pydantic>=2.14.4",
     "pygame-ce>=2.5.8",
+    "numpy"
 ]
 
 [dependency-groups]
