@@ -1,7 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, ConfigDict
 
 
-class GameConfig:
+class GameConfig(BaseModel):
+    model_config = ConfigDict(extra='ignore')
+
     highscore_filename: str = Field(default="highscore", frozen=True)
     level: int = Field(default=10, ge=1, frozen=True)
     width: int = Field(default=20, ge=1, frozen=True)
