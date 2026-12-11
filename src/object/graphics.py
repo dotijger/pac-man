@@ -24,17 +24,17 @@ class TextObject(Object):
         self.color = color
         self.focus = focus
         self.centered = centered
+        self.focused: bool = False
 
     def draw(self,
-             screen: Surface,
-             focus: bool = False) -> None:
+             screen: Surface) -> None:
         if self.centered:
-            if focus:
+            if self.focused:
                 screen.draw_centered_text(self.text, self.x, self.y, self.small, self.focus)
             else:
                 screen.draw_centered_text(self.text, self.x, self.y, self.small, self.color)
         else:
-            if focus:
+            if self.focused:
                 screen.draw_text(self.text, self.x, self.y, self.small, self.focus)
             else:
                 screen.draw_text(self.text, self.x, self.y, self.small, self.color)
@@ -85,7 +85,15 @@ class ButtonObject(Object):
     def draw(self, screen: Surface) -> None:
         box = self._boxes[(self.focused, self.active)]
         screen.draw(box, self.rect.x, self.rect.y)
-        self.text.draw(screen, self.focused)
+        self.text.draw(screen)
+
+    def set_focus(self, activate: bool) -> None:
+        if activate:
+            self.focused = True
+            self.text.focused = True
+        else:
+            self.focused = False
+            self.text.focused = False
 
     @property
     def active(self) -> bool:
