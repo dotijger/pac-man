@@ -1,7 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, ConfigDict
 
 
-class GameConfig:
+class GameConfig(BaseModel):
+    model_config = ConfigDict(extra='ignore')
+
     highscore_filename: str = Field(default="highscore", frozen=True)
     level: int = Field(default=10, ge=1, frozen=True)
     width: int = Field(default=20, ge=1, frozen=True)
@@ -14,3 +16,11 @@ class GameConfig:
     seed: int = Field(default=42, frozen=True)
     level_max_time: int = Field(default=90, ge=1, le=10000, frozen=True)
     resolution: int = Field(default=4, ge=0, le=4, frozen=True)
+
+
+class LevelConfig(BaseModel):
+    width: int = Field(default=20, ge=1, frozen=True)
+    height: int = Field(default=20, ge=1, frozen=True)
+    seed: int = Field(default=42, frozen=True)
+    pacgum: int = Field(default=42, ge=0, frozen=True)
+    level_max_time: int = Field(default=90, ge=1, le=10000, frozen=True)
