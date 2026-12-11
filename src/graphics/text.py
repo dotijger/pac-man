@@ -35,6 +35,11 @@ class TextRenderer:
             return self._small.size(text)[0] // self._scale
         return self._big.size(text)[0] // self._scale
 
+    def height(self, text: str, small: bool = True) -> int:
+         if small:
+            return self._small.size(text)[1] // self._scale
+        return self._big.size(text)[1] // self._scale
+
     def draw(self,
              screen: Display,
              text: str,

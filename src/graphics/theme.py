@@ -1,8 +1,7 @@
 RGB = tuple[int, int, int]
 
-
 class Palette:
-    """Color class for the Pac-Man visualization."""
+    """Color palette for pac man"""
     BLACK: RGB = (0, 0, 0)
     ALMOST_BLACK: RGB = (12, 8, 4)
     DARKER_BROWN: RGB = (25, 15, 8)
@@ -13,14 +12,30 @@ class Palette:
     LIGHT_YELLOW: RGB = (255, 200, 90)
 
 
-class Theme:
-    """Each color assigned to its use case."""
-    BACKGROUND: RGB = Palette.BLACK
-    PANEL: RGB = Palette.DARKER_BROWN
-    BUTTON: RGB = Palette.DARK_BROWN
-    BUTTON_HOVER: RGB = Palette.BROWN
-    BORDER: RGB = Palette.DARK_ORANGE
+class ButtonTheme:
+    """Color palette for buttons. Sizes in logical pixels."""
     TEXT: RGB = Palette.ORANGE
-    TEXT_HOVER: RGB = Palette.LIGHT_YELLOW
+    TEXT_FOCUS: RGB = Palette.LIGHT_YELLOW
+    FILL: RGB = Palette.DARK_BROWN
+    FILL_FOCUS: RGB = Palette.BROWN
+    BORDER: RGB = Palette.DARK_ORANGE
+    BORDER_FOCUS: RGB = Palette.LIGHT_YELLOW
+    PADDING: int = 6
+    BORDER_WIDTH: int = 2
+
+
+class MenuTheme:
+    """Color palette for menu panels behind buttons. Size in logical pixels"""
+    FILL: RGB = Palette.DARKER_BROWN
+    BORDER: RGB = Palette.DARK_ORANGE
+    BORDER_WIDTH: int = 2
+
+
+class Theme:
+    """Main theme class to use for coloring."""
+    BACKGROUND: RGB = Palette.BLACK
     TITLE: RGB = Palette.LIGHT_YELLOW
+    TEXT: RGB = Palette.ORANGE
     HUD_TEXT: RGB = Palette.LIGHT_YELLOW
+    BUTTON = ButtonTheme
+    MENU = MenuTheme

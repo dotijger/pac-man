@@ -40,6 +40,27 @@ class Display:
     def center_x(self) -> tuple[int, int]:
         return LW // 2, LH // 2
 
+    def make_box(self,
+                 lw: int,
+                 lh: int,
+                 fill: RGB,
+                 border: RGB,
+                 border_width: int,
+                 ) -> Surface:
+        """Makes a box (Surface) to use to draw on the screen.
+        Equivalent to mlx_set_image and mlx_get_data_addr"""
+        width = lw * self._scale
+        heigth = lh * self._scale
+        bw = border_width * self._scale
+        box = Surface((width, heigth))
+        box.lock()
+        for y in range(height):
+            for x in range(width):
+                edge = x < bw or x >= width - bw or y < b or y >= height - bw
+                box.set_at((x, y), border if edge else fill)
+        box.unlock()
+        return box
+
     def _convert_scale(self, pos: tuple[int, int]) -> tuple[int, int]:
         """Converts given position to logical scale equivalent"""
         x, y = pos
@@ -71,13 +92,15 @@ class Display:
     def draw_centered_text(self,
                            text: str,
                            cx: int,
-                           y: int,
+                           cy: int,
                            small: bool = True,
                            color: RGB = Theme.TEXT,
                            ) -> None:
         """Takes a center x coordinate that text needs to be centered on."""
         width = self.text_render.width(text, small)
         x = cx - (width // 2)
+        height = self.text_render.height(text, small)
+        y = cy - (height // 2)
         self.draw_text(text, x, y, small, color)
 
     def draw_text(self,

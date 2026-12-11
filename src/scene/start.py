@@ -1,27 +1,9 @@
 from src.graphics.display import Surface
 from src.graphics.theme import Theme
 from src.scene.menu import MenuScene
+from src.object.base import Object
 
 import pygame as pg
-
-class Object:
-    x: int
-    y: int
-
-    def handle_mouse(self, pos: tuple[int, int]) -> None:
-        pass
-
-    def handle_click(self, pos: tuple[int, int]) -> None:
-        pass
-
-    def handle_key(self, pos: tuple[int, int]) -> None:
-        pass
-
-    def update(self, dt: float) -> None:
-        pass
-
-    def draw(self, screen: Surface) -> None:
-        pass
 
 
 class StartScene(Scene):
