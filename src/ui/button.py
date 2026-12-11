@@ -1,43 +1,7 @@
 from .base import Object
 from src.graphics.rect import Rect
-from src.graphics.display import Surface
-from src.graphics.theme import Theme, RGB, ButtonTheme
-
-class TextObject(Object):
-
-    def __init__(self,
-                 screen: Display,
-                 text: str,
-                 cx: int,
-                 cy: int,
-                 small: bool,
-                 color: RGB,
-                 focus: RGB,
-                 centered: bool = False
-                 ) -> None:
-        width = screen.text_render.width(text, small)
-        height = screen.text_render.height(text, small)
-        self.rect = Rect.from_center(cx, cy, width, height)
-        super().__init__(screen, self.rect)
-        self.text = text
-        self.small: bool = small
-        self.color = color
-        self.focus = focus
-        self.centered = centered
-        self.focused: bool = False
-
-    def draw(self,
-             screen: Surface) -> None:
-        if self.centered:
-            if self.focused:
-                screen.draw_centered_text(self.text, self.x, self.y, self.small, self.focus)
-            else:
-                screen.draw_centered_text(self.text, self.x, self.y, self.small, self.color)
-        else:
-            if self.focused:
-                screen.draw_text(self.text, self.x, self.y, self.small, self.focus)
-            else:
-                screen.draw_text(self.text, self.x, self.y, self.small, self.color)
+from src.graphics.display import Display, Surface
+from src.graphics.theme import ButtonTheme
 
 
 class ButtonObject(Object):
@@ -107,3 +71,43 @@ class ButtonObject(Object):
         pass
 
 
+class SceneButton(ButtonObject):
+   """Child class of buttonobject, for buttons that lead
+   to a transition of scenes."""
+
+    def __init__(self,
+                 label: str,
+                 button_theme: ButtonTheme,
+                 target: str,
+                 ) -> None:
+        super().__init__(label, button_theme)
+        self.target = target
+
+    def activate(self) -> str | None:
+        return self.target
+
+
+class ToggleButton(ButtonObject):
+    """Child class of buttonobject, for buttons that are either
+    on or off. For languages, value = str ('en', 'nl', etc),
+    for on/off settings, value = bool (True / False)"""
+
+    def __init__(self,
+                 label: str,
+                 button_theme: ButtonTheme,
+                 settings: dict[str, str | bool],
+                 key: str,
+                 value: str | bool,
+                 ) -> None:
+        super().__init__(label, button_theme)
+        self.settings = settings
+        self.key = key
+        self.value = value
+
+    @property
+    def active(self) -> bool:
+        return self.settings[self.key] == self.value
+
+    def activate(self) -> str | None:
+        self.settings[self.key] = self.value
+        return None
