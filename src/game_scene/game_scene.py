@@ -6,7 +6,7 @@ from src.object.game_object import Game_Object, Moveable, Game_Layer
 from src.scene.base import Scene
 from src.scene.manager import SceneManager
 from mazegen import MazeGenerator
-from src.parsing.config import GameConfig
+from src.parsing.config import GameConfig, LevelConfig
 
 class Direction(Enum):
     NEUTRAL = 0
@@ -30,6 +30,7 @@ class Game_Scene(Scene):
             seed=self.manager.config.seed)
         self.score: int = 0
         self.level: int = 0
+        self.levels: int | list[LevelConfig] = self.manager.config.level
         self.lives: int  = config.lives
         self.groups: dict[str, list[Game_Object]] = {
             "player": [],
@@ -46,7 +47,14 @@ class Game_Scene(Scene):
         }
 
     def gen_new_level(self):
-        config.level
+        if not isinstance(self.levels, list):
+            self.level_gen._seed = self.manager.config.seed + self.level
+        else:
+            level_data = self.levels[self.level]
+            self.level_gen._width = level_data.width
+            self.level_gen._height = level_data.height
+            self.level_gen._seed = level_data.seed
+        self.level_gen.generate()
 
     def update(self, dt: float) -> None:
         player = self.groups["player"][0]
@@ -61,7 +69,6 @@ class Game_Scene(Scene):
     def handle_event(self, event: Event) -> None:
         if event.key in self.move_events.keys():
             self.player_direction = self.move_events[event.key]
-        return super().handle_event(event)
 
     def draw(self, screen: Surface) -> None:
-        return super().draw(screen)
+        pass
