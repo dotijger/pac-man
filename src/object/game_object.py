@@ -36,10 +36,13 @@ class Game_Object(ABC):
             surfarray.array2d(self.image) > 0, self.layer.value, 0)
         rect = img.get_rect()
         # self.rect = Rect(rect.left, rect.top, rect.width, rect.height)
-        
 
     def draw(self) -> None:
         # draw based on pos
+        pass
+
+    @abstractmethod
+    def update(self) -> None:
         pass
 
     @abstractmethod
