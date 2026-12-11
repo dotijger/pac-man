@@ -8,7 +8,7 @@ from pathlib import Path
 
 class TextRenderer:
 
-    def __init__(self, scale: int = 1, path: Path = FONT_PATH) -> None:
+    def __init__(self, scale: int = 1, path: Path = ABS_FONT_PATH) -> None:
         self._scale: int = scale
         self._font_path: Path = Path(path)
         self._check_path()
@@ -44,7 +44,7 @@ class TextRenderer:
              color: tuple[int, int, int] = (0, 0, 0),
              ) -> None:
         if small:
-            screen.draw(self._small.render(text, False, color), x, y)
+            screen.blit(self._small.render(text, False, color), x, y)
         else:
-            screen.draw(self._big.render(text, False, color), x, y)
+            screen.blit(self._big.render(text, False, color), x, y)
         

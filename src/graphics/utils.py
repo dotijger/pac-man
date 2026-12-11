@@ -2,9 +2,9 @@ import pygame as pg
 from pathlib import Path
 
 from src.error import AssetError
-from .display import Image
+from .display import Surface
 
-def load_image(file: Path) -> Image:
+def load_image(file: Path) -> Surface:
     """MLX equivalent: mlx_png_file_to_image"""
     try:
         return pg.image.load(path).convert_alpha()

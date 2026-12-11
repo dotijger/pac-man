@@ -2,6 +2,7 @@
 the use of pygame graphical library transparent and comparison to MLX
 easier to evaluate."""
 
+from .theme import RGB, Theme
 import pygame as pg
 
 Surface = pg.Surface
@@ -32,8 +33,8 @@ class Display:
         scale = min(dw // LW, dh // LH)
         if scale < 1:
             scale = 1
-        pg.display.set_title(title)
-        self._screen = pg.display.set_mode(LW * scale, LH * scale)
+        pg.display.set_caption(title)
+        self._screen = pg.display.set_mode((LW * scale, LH * scale))
 
         from src.graphics.text import TextRenderer
         self.text_render: TextRenderer = TextRenderer(scale)
@@ -62,6 +63,34 @@ class Display:
                 best = (x, y)
         return best
 
+    def draw_centered_text(self,
+                           text: str,
+                           cx: int,
+                           y: int,
+                           small: bool = True,
+                           color: RGB = Theme.TEXT,
+                           ) -> None:
+        """Takes a center x coordinate that text needs to be centered on."""
+        width = self.text_render.width(text, small)
+        x = cx - (width // 2)
+        self.draw_text(text, x, y, small, color)
+
+    def draw_text(self,
+                  text: str,
+                  x: int,
+                  y: int,
+                  small: bool = True,
+                  color: RGB = Theme.TEXT) -> None:
+        """Draws text in small/big starting at coord x,y"""
+        self.text_render.draw(
+                self._screen,
+                text,
+                x,
+                y,
+                small,
+                color
+                )
+
 
     def draw(self, image: Surface, x: int, y: int) -> None:
         """MLX equivalent: mlx_put_image_to_window"""
@@ -70,7 +99,7 @@ class Display:
 
     def clear(self) -> None:
         """MLX equivalent: mlx_clear_window"""
-        self._screen.fill((0, 0, 0))
+        self._screen.fill(Theme.BACKGROUND)
 
 
     def flip(self) -> None:

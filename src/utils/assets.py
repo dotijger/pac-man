@@ -1,4 +1,4 @@
-from src.graphics import Image, load_image
+from src.graphics import Surface, load_image
 from src.error import AssetError
 from src.utils import Text
 
@@ -32,14 +32,14 @@ class Assets:
     def __init__(self, p: Path) -> None:
         self.folder = p
         self._check_assets()
-        self.tiles: list[Image] = [self._load(n) for n in TILES]
-        self.ghost: dict[str, Image] = {
+        self.tiles: list[Surface] = [self._load(n) for n in TILES]
+        self.ghost: dict[str, Surface] = {
                 Path(n).stem: self._load(n) for n in GHOST + EYES
                 }
-        self.items: dict[str, Image] = {
+        self.items: dict[str, Surface] = {
                 Path(n).stem: self._load(n) for n in ITEMS
                 }
-        self.player: dict[str, list[Image]] = self._load_player(
+        self.player: dict[str, list[Surface]] = self._load_player(
                 PACMAN_N, PACMAN_E, PACMAN_S, PACMAN_W, PACMAN_DEATH)
         self.font: str = FONT_PATH
         self.text: Text = Text(self.folder / TEXT_PATH)  # raises AssetError if incorrect
@@ -57,7 +57,7 @@ class Assets:
         ):
             raise AssetError(f"{FONT_PATH} is not a valid font path.")
 
-    def _load(self, file: str) -> Image:
+    def _load(self, file: str) -> Surface:
         return load_image(self.folder / file)
 
     def _load_player(self,
@@ -66,12 +66,12 @@ class Assets:
                      s: list[str],
                      w: list[str],
                      d: list[str],
-                     ) -> dict[str, list[Image]]:
-        north: list[Image] = [self._load(img) for img in n]
-        east: list[Image] = [self._load(img) for img in e]
-        south: list[Image] = [self._load(img) for img in s]
-        west: list[Image] = [self._load(img) for img in w]
-        death: list[Image] = [self._load(img) for img in d]
+                     ) -> dict[str, list[Surface]]:
+        north: list[Surface] = [self._load(img) for img in n]
+        east: list[Surface] = [self._load(img) for img in e]
+        south: list[Surface] = [self._load(img) for img in s]
+        west: list[Surface] = [self._load(img) for img in w]
+        death: list[Surface] = [self._load(img) for img in d]
         return {
                 'north': north,
                 'east': east,
