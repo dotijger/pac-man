@@ -12,8 +12,19 @@ class Scene(ABC):
     def __init__(self, manager: SceneManager) -> None:
         self.manager = manager
 
+
     @abstractmethod
-    def handle_event(self, event: pg.event.Event) -> None:
+    def handle_mouse(self, pos: tuple[int, int]) -> None:
+        pass
+
+
+    @abstractmethod
+    def handle_click(self, pos: tuple[int, int]) -> None:
+        pass
+
+
+    @abstractmethod
+    def handle_key(self, event: pg.event.Event) -> None:
         pass
 
     @abstractmethod
@@ -22,4 +33,4 @@ class Scene(ABC):
 
     @abstractmethod
     def draw(self, screen: pg.Surface) -> None:
-        pass
+        pas

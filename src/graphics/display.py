@@ -33,6 +33,10 @@ class Display:
         pg.display.set_title(title)
         self._screen = pg.display.set_mode(LW * scale, LH * scale)
 
+    @property
+    def center_x(self) -> tuple[int, int]:
+        return LW // 2, LH // 2
+
     def _convert_scale(self, pos: tuple[int, int]) -> tuple[int, int]:
         """Converts given position to logical scale equivalent"""
         x, y = pos
