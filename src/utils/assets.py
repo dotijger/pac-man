@@ -1,6 +1,6 @@
 from src.graphics import Surface, load_image
 from src.error import AssetError
-from src.utils import Text
+from src.utils.text import Text
 
 from pathlib import Path
 

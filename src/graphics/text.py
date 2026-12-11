@@ -1,5 +1,5 @@
 from src.utils.assets import ABS_FONT_PATH
-from .display import Image
+from .display import Surface
 from src.error import AssetError
 
 import pygame as pg
@@ -44,7 +44,7 @@ class TextRenderer:
              color: tuple[int, int, int] = (0, 0, 0),
              ) -> None:
         if small:
-            screen.blit(self._small.render(text, False, color), x, y)
+            screen.blit(self._small.render(text, False, color), (x, y))
         else:
-            screen.blit(self._big.render(text, False, color), x, y)
+            screen.blit(self._big.render(text, False, color), (x, y))
         

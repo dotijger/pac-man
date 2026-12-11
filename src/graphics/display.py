@@ -28,24 +28,25 @@ class Display:
         self._clicks: list[tuple[int, int]] = []
         self._keys: list[pg.event.Event]
         self.quit: bool = False
-       
-        dw, dh = self.get_desktop_size()
-        scale = min(dw // LW, dh // LH)
-        if scale < 1:
-            scale = 1
+      
+        self._scale = self.get_scale()
         pg.display.set_caption(title)
-        self._screen = pg.display.set_mode((LW * scale, LH * scale))
+        self._screen = pg.display.set_mode((LW * self._scale, LH * self._scale))
 
         from src.graphics.text import TextRenderer
-        self.text_render: TextRenderer = TextRenderer(scale)
+        self.text_render: TextRenderer = TextRenderer(self._scale)
 
     def _convert_scale(self, pos: tuple[int, int]) -> tuple[int, int]:
         """Converts given position to logical scale equivalent"""
         x, y = pos
         return (x // self._scale, y // self._scale)
 
+    def get_scale(self) -> int:
+        """Calculates appopriate scale for desktop size of end user."""
+        dx, dy = pg.display.get_desktop_sizes()[0]
+        return max(dx // LW, dy // LH, 1)
 
-    def get_desktop_size(self) -> tuple[int, int]:
+    def get_usable_desktop_size(self) -> tuple[int, int]:
         """Returns the desktop size of the user, used
         if scale is set to auto in config.json.
 
