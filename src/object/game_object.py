@@ -28,6 +28,7 @@ class Map_Scene(Protocol):
 class Game_Object(ABC):
     layer: Game_Layer = Game_Layer.UI
     position: Vector2
+    groups: list[list['Game_Object']]
 
     def __init__(self, img: pg.Surface, pos: Vector2) -> None:
         self.image = img
@@ -50,8 +51,10 @@ class Game_Object(ABC):
         # input event resolution ie movement and clicking. plus potential hit_reg
         pass
 
-    def print_array(self):
-        print(self.array)
+    def kill(self):
+        for group in self.groups:
+            group.remove(self)
+        self.groups.clear()
 
 
 class Ui_Object(Game_Object):
