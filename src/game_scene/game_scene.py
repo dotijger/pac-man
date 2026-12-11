@@ -2,9 +2,11 @@ import pygame
 from enum import Enum
 from pygame import Event, Surface
 # from src.enitities.Entity import Entity, Moveable_Entity
-from src.object.game_object import Game_Object, Moveable
+from src.object.game_object import Game_Object, Moveable, Game_Layer
 from src.scene.base import Scene
 from src.scene.manager import SceneManager
+from mazegen import MazeGenerator
+from src.parsing.config import GameConfig
 
 class Direction(Enum):
     NEUTRAL = 0
@@ -13,29 +15,48 @@ class Direction(Enum):
     SOUTH = 3
     WEST = 4
 
+config = GameConfig()
+
 class Game_Scene(Scene):
-    score: int = 0
-    lives: int  = 3
-    entities: list[tuple[Game_Object, str]] = []
-    player_direction: Direction = Direction.NEUTRAL
-    move_events: dict[int, Direction] = {
-        pygame.K_w: Direction.NORTH,
-        pygame.K_a: Direction.WEST,
-        pygame.K_s: Direction.SOUTH,
-        pygame.K_d: Direction.EAST,
-    }
 
     def __init__(self, manager: SceneManager) -> None:
         super().__init__(manager)
+        self.level_gen: MazeGenerator = MazeGenerator(
+            width=self.manager.config.width,
+            height=self.manager.config.height,
+            entry_cell=(0,0),
+            exit_cell=(0,1),
+            perfect=False,
+            seed=self.manager.config.seed)
+        self.score: int = 0
+        self.level: int = 0
+        self.lives: int  = config.lives
+        self.groups: dict[str, list[Game_Object]] = {
+            "player": [],
+            "ghosts": [],
+            "pac_gum": [],
+        }
+        self.entities: list[Game_Object] = []
+        self.player_direction: Direction = Direction.NEUTRAL
+        self.move_events: dict[int, Direction] = {
+            pygame.K_w: Direction.NORTH,
+            pygame.K_a: Direction.WEST,
+            pygame.K_s: Direction.SOUTH,
+            pygame.K_d: Direction.EAST,
+        }
+
+    def gen_new_level(self):
+        config.level
 
     def update(self, dt: float) -> None:
-        for entity, type in self.entities:
-            if isinstance(entity, Moveable):
-                if type == "player":
-                    entity.update()
-                else:
-                    entity.move()
-            entity.draw()
+        player = self.groups["player"][0]
+        for group in self.groups.values():
+            for entity in group:
+                if entity != player:
+                    if entity.pos.distance_to_other(player.pos) < 1:
+                        #check for collision
+                        pass
+                entity.update()
 
     def handle_event(self, event: Event) -> None:
         if event.key in self.move_events.keys():
