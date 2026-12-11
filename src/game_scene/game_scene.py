@@ -1,7 +1,8 @@
 import pygame
 from enum import Enum
 from pygame import Event, Surface
-from src.enitities.Entity import Entity, Moveable_Entity
+# from src.enitities.Entity import Entity, Moveable_Entity
+from src.object.game_object import Game_Object, Moveable
 from src.scene.base import Scene
 from src.scene.manager import SceneManager
 
@@ -15,7 +16,7 @@ class Direction(Enum):
 class Game_Scene(Scene):
     score: int = 0
     lives: int  = 3
-    entities: list[tuple[Entity, str]] = []
+    entities: list[tuple[Game_Object, str]] = []
     player_direction: Direction = Direction.NEUTRAL
     move_events: dict[int, Direction] = {
         pygame.K_w: Direction.NORTH,
@@ -29,9 +30,9 @@ class Game_Scene(Scene):
 
     def update(self, dt: float) -> None:
         for entity, type in self.entities:
-            if isinstance(entity, Moveable_Entity):
+            if isinstance(entity, Moveable):
                 if type == "player":
-                    entity.move(self.player_direction)
+                    entity.update()
                 else:
                     entity.move()
             entity.draw()
