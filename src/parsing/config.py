@@ -16,3 +16,11 @@ class GameConfig(BaseModel):
     seed: int = Field(default=42, frozen=True)
     level_max_time: int = Field(default=90, ge=1, le=10000, frozen=True)
     resolution: int = Field(default=4, ge=0, le=4, frozen=True)
+
+
+class LevelConfig(BaseModel):
+    width: int = Field(default=20, ge=1, frozen=True)
+    height: int = Field(default=20, ge=1, frozen=True)
+    seed: int = Field(default=42, frozen=True)
+    pacgum: int = Field(default=42, ge=0, frozen=True)
+    level_max_time: int = Field(default=90, ge=1, le=10000, frozen=True)
