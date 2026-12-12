@@ -12,16 +12,17 @@ class ButtonObject(Object):
                  cy: int,
                  label: str,
                  small: bool,
-                 w: int,
-                 h: int,
-                 theme: ButtonTheme
+                 theme: ButtonTheme,
+                 w: int | None = None,
+                 h: int | None = None,
                  ) -> None:
-        """Button object init. Initializaing pos at 0,0 in self.rect"""
-        x = cx - w // 2 # top left x and y
-        y = cy - h // 2
-        self.rect: Rect = Rect.from_center(cx, cy, w, h)
-        super().__init__(screen, self.rect)
-        self.rect: Rect = Rect(x, y, w, h)
+        """Button object init. Initializes with cx and cx positions of the button."""
+        edge = 2 * theme.PADDING + theme.BORDER_WIDTH
+        if w is None:
+            w = screen.text_render.width(label, small) + edge
+        if h is None:
+            h = screen.text_render.width(label, small) + edge
+        super().__init__(screen, Rect.from_center(cx, cy, w, h))
         self.text: TextObject = TextObject(
                 screen,
                 label,
@@ -31,7 +32,6 @@ class ButtonObject(Object):
                 theme.TEXT,
                 theme.TEXT_FOCUS)
         self.theme: ButtonTheme = theme
-        self.center: tuple[int, int] = (cx, cy)
         self.focused: bool = False
 
         self._boxes: dict[tuple[bool, bool], Surface] = {}
@@ -76,11 +76,17 @@ class SceneButton(ButtonObject):
    to a transition of scenes."""
 
     def __init__(self,
+                 screen: Display,
+                 cx: int,
+                 cy: int,
                  label: str,
-                 button_theme: ButtonTheme,
+                 small: bool,
+                 theme: ButtonTheme,
+                 w: int | None = None,
+                 h: int | None = None,
                  target: str,
                  ) -> None:
-        super().__init__(label, button_theme)
+        super().__init__(screen, cx, cy, label, small, w, h, theme)
         self.target = target
 
     def activate(self) -> str | None:
@@ -93,13 +99,19 @@ class ToggleButton(ButtonObject):
     for on/off settings, value = bool (True / False)"""
 
     def __init__(self,
+                 screen: Display,
+                 cx: int,
+                 cy: int,
                  label: str,
-                 button_theme: ButtonTheme,
+                 small: bool,
+                 theme: ButtonTheme,
+                 w: int | None = None,
+                 h: int | None = None,
                  settings: dict[str, str | bool],
                  key: str,
                  value: str | bool,
                  ) -> None:
-        super().__init__(label, button_theme)
+        super().__init__(screen, cx, cy, label, small, w, h, theme)
         self.settings = settings
         self.key = key
         self.value = value
