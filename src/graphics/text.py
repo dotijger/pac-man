@@ -1,23 +1,29 @@
 from src.utils.assets import ABS_FONT_PATH
 from .display import Surface
 from src.error import AssetError
+from src.graphics.theme import Theme
 
 import pygame as pg
 from pathlib import Path
+from enum import IntEnum
+
+class TextSize(IntEnum):
+    """Font sizes in logical pixels."""
+    SMALL = 8
+    BIG = 16
+    HUGE = 32
 
 
 class TextRenderer:
 
     def __init__(self, scale: int = 1, path: Path = ABS_FONT_PATH) -> None:
-        self._scale: int = scale
-        self._font_path: Path = Path(path)
+        self._scale = scale
+        self._font_path = Path(path)
         self._check_path()
         pg.font.init()
         try:
-            self._small: pg.font.Font = pg.font.Font(
-                    self._font_path, 8 * scale)
-            self._big: pg.font.Font = pg.font.Font(
-                    self._font_path, 16 * scale)
+            self._fonts = {size: pg.font.Font(self._font_path, size * scale)
+                           for size in TextSize}
         except pg.error as e:
             raise AssetError(f"Cannot create font: {e}") from e
         except OSError as e:
@@ -30,26 +36,22 @@ class TextRenderer:
         ):
             raise AssetError(f"{self._font_path} is not a valid font path.")
 
-    def width(self, text: str, small: bool = True) -> int:
-        if small:
-            return self._small.size(text)[0] // self._scale
-        return self._big.size(text)[0] // self._scale
+    def width(self, text: str, size: TextSize = TextSize.SMALL) -> int:
+        """Width of text in logical pixels."""
+        return self._fonts[size].size(text)[0] // self._scale
 
-    def height(self, text: str, small: bool = True) -> int:
-         if small:
-            return self._small.size(text)[1] // self._scale
-        return self._big.size(text)[1] // self._scale
+    def height(self, size: TextSize = TextSize.SMALL) -> int:
+        """Height of one line in logical pixels."""
+        return self._fonts[size].get_height() // self._scale
 
     def draw(self,
              screen: Display,
              text: str,
              x: int,
              y: int,
-             small: bool = True,
-             color: tuple[int, int, int] = (0, 0, 0),
+             size: TextSize = TextSize.SMALL,
+             color: RGB = Theme.TEXT,
              ) -> None:
-        if small:
-            screen.blit(self._small.render(text, False, color), (x, y))
-        else:
-            screen.blit(self._big.render(text, False, color), (x, y))
-        
+        """Draws text with its top-left corner at logical (x, y)."""
+        image = self._fonts[size].render(text, False, color)
+        screen.draw(image, x, y)

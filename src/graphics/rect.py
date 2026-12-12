@@ -14,6 +14,14 @@ class Rect:
         y = cy - h // 2
         return cls(x, y, w, h)
 
+    @classmethod
+    def union(cls, rects: list[Rect]) -> Self:
+        left = min(r.x for r in rects)
+        top = min(r.y for r in rects)
+        right = max(r.x + r.w for r in rects)
+        bottom = max(r.y + r.h for r in rects)
+        return cls(left, top, right - left, bottom - top)
+
     @property
     def center(self) -> tuple[int, int]:
         return (self.x + self.w // 2, self.y + self.h // 2)

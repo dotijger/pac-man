@@ -3,6 +3,9 @@ from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 import pygame as pg
 
+from src.graphics.display import Display
+
+
 if TYPE_CHECKING:
     from .manager import SceneManager
 
@@ -11,7 +14,10 @@ class Scene(ABC):
 
     def __init__(self, manager: SceneManager) -> None:
         self.manager = manager
+        self.built = False
 
+    def build(self, screen: Display) -> None:
+        pass
 
     @abstractmethod
     def handle_mouse(self, pos: tuple[int, int]) -> None:

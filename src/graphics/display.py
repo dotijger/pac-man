@@ -26,7 +26,7 @@ class Display:
         pg.display.init()
         self._title = title
         self._clicks: list[tuple[int, int]] = []
-        self._keys: list[pg.event.Event]
+        self._keys: list[pg.event.Event] = []
         self.quit: bool = False
       
         self._scale = self.get_scale()
@@ -37,8 +37,8 @@ class Display:
         self.text_render: TextRenderer = TextRenderer(self._scale)
 
     @property
-    def center_x(self) -> tuple[int, int]:
-        return LW // 2, LH // 2
+    def center(self) -> tuple[int, int]:
+        return (LW // 2), (LH // 2)
 
     def make_box(self,
                  lw: int,
@@ -68,8 +68,10 @@ class Display:
 
     def get_scale(self) -> int:
         """Calculates appopriate scale for desktop size of end user."""
-        dx, dy = pg.display.get_desktop_sizes()[0]
-        return max(dx // LW, dy // LH, 1)
+        dw, dh = pg.display.get_desktop_sizes()[0]
+        margin = 100
+        scale = max(1, min((dw - margin) // LW, (dh - margin) // LH))
+        return scale
 
     def get_usable_desktop_size(self) -> tuple[int, int]:
         """Returns the desktop size of the user, used
@@ -111,7 +113,7 @@ class Display:
                   color: RGB = Theme.TEXT) -> None:
         """Draws text in small/big starting at coord x,y"""
         self.text_render.draw(
-                self._screen,
+                self,
                 text,
                 x,
                 y,

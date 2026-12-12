@@ -11,11 +11,10 @@ class Clock:
 
     def tick(self, fps: int) -> float:
         time_per_frame = 1 / fps
-        now = time.monotonic()
-        elapsed = self._last - now
+        elapsed = time.monotonic() - self._last
         if elapsed < time_per_frame:
             time.sleep(time_per_frame - elapsed)
         now = time.monotonic()
         dt = now - self._last
         self._last = now
-        return dt
+        return min(dt, 0.1)
