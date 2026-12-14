@@ -3,6 +3,7 @@ from typing import Any, Protocol
 from pydantic import BaseModel, model_validator
 from src.graphics.rect import Rect
 from src.scene.base import Scene
+from src.game_scene.game_scene import Group
 from src.utils.math import Vector2
 
 import pygame as pg
@@ -28,7 +29,7 @@ class Map_Scene(Protocol):
 class Game_Object(ABC):
     layer: Game_Layer = Game_Layer.UI
     position: Vector2
-    groups: list[list['Game_Object']]
+    groups: set[Group] = set()
 
     def __init__(self, img: pg.Surface, pos: Vector2) -> None:
         self.image = img
@@ -53,7 +54,7 @@ class Game_Object(ABC):
 
     def kill(self):
         for group in self.groups:
-            group.remove(self)
+            group.remove_from_group(self)
         self.groups.clear()
 
 
