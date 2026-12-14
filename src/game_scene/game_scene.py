@@ -25,6 +25,10 @@ class Group():
         self.entities.append(entity)
         entity.groups.add(self)
 
+    def remove_from_group(self, entity: Game_Object):
+        self.entities.remove(entity)
+        entity.groups.remove(self)
+
     def __iter__(self):
         return iter(self.entities)
 
