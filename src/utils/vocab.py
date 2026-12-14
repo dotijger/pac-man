@@ -15,7 +15,7 @@ USED_KEYS = [
 DEFAULT = 'en'
 
 
-class Text:
+class Vocab:
 
     def __init__(self, path: Path, language: str = DEFAULT) -> None:
         self._strings: dict[str, dict[str, str]] = {}
