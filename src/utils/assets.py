@@ -1,6 +1,6 @@
 from src.graphics import Surface, load_image
 from src.error import AssetError
-from src.utils.text import Text
+from src.utils.vocab import Vocab
 
 from pathlib import Path
 
@@ -42,7 +42,7 @@ class Assets:
         self.player: dict[str, list[Surface]] = self._load_player(
                 PACMAN_N, PACMAN_E, PACMAN_S, PACMAN_W, PACMAN_DEATH)
         self.font: str = FONT_PATH
-        self.text: Text = Text(self.folder / TEXT_PATH)  # raises AssetError if incorrect
+        self.vocab: Vocab = Vocab(self.folder / TEXT_PATH)  # raises AssetError if incorrect
 
     def _check_assets(self) -> None:
         if not self.folder.is_dir():
