@@ -17,6 +17,17 @@ class Direction(Enum):
 
 config = GameConfig()
 
+
+class Group():
+    entities: list[Game_Object] = []
+
+    def add_to_group(self, entity: Game_Object):
+        self.entities.append(entity)
+        entity.groups.add(self)
+
+    def __iter__(self):
+        return iter(self.entities)
+
 class Game_Scene(Scene):
 
     def __init__(self, manager: SceneManager) -> None:
