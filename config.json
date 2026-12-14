@@ -1,0 +1,18 @@
+{
+    # maze dimensions
+    "width": 21,
+    "height": 21,
+
+    # layer settings
+	# ives and starting speed */
+    "lives": 10,
+    "speed": 1.5,
+
+    "maze_file": "mazes/level1.txt",
+    "asset_url": "http://example.com/sprites",
+
+	# keys the model doesn't define:
+    "debug": true,
+    "author": "odin",
+    "ghosts": { "count": 4, "names": ["blinky", "pinky", "inky", "clyde"] }
+}
