@@ -31,7 +31,7 @@ class GameEngine:
             for event in self.screen.key_events():
                 scene.handle_key(event)
             for click in self.screen.click_events():
-                scene.current.handle_click(click)
+                scene.handle_click(click)
             scene.update(dt)
             self.screen.clear()
             scene.draw(self.screen)

@@ -36,7 +36,6 @@ class Panel(Object):
 
     def draw(self, screen: Display) -> None:
         """Mandatory draw method, draws the panel box."""
-
         screen.draw(self._box, self.rect.x, self.rect.y)
 
 
@@ -45,9 +44,8 @@ class Menu(Panel):
     It owns the focus (which button is focused on) and the input (changes made
     by the selecting of buttons)."""
 
-
     def __init__(self, screen: Display, rows: list[ButtonRow],
-                 theme: type[MenuTheme], back: str | None = None) -> None:
+                 theme: MenuTheme, back: str | None = None) -> None:
         edge = 2 * (theme.PADDING + theme.BORDER_WIDTH)
         rect = Rect.union([r.rect for r in rows]).inflate(edge, edge)
         super().__init__(screen, rect, theme)

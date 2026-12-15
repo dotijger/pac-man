@@ -1,9 +1,10 @@
-from src.graphics.display import Surface
+from src.graphics.display import Display, Surface
 from src.graphics.theme import Theme
 from src.scene.menu import MenuScene
 from src.ui.base import Object
 from src.ui.text import TextObject
 from src.scene.base import Scene
+from src.scene.manager import SceneManager
 from src.graphics.text import TextSize
 
 import pygame as pg 
