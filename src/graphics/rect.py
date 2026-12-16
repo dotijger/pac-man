@@ -26,7 +26,6 @@ class Rect:
     def center(self) -> tuple[int, int]:
         return (self.x + self.w // 2, self.y + self.h // 2)
 
-
     def contains(self, pos: tuple[int, int]) -> bool:
         px, py = pos
         return (self.x <= px < self.x + self.w
@@ -43,4 +42,8 @@ class Rect:
         y = self.y - dy // 2
         return type(self)(x, y, w, h)
 
-
+    def move_to(self, cx: int | None, cy: int | None) -> None:
+        if cx:
+            self.x = cx - self.w // 2
+        if cy:
+            self.y = cy - self.h // 2

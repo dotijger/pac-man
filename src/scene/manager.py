@@ -31,7 +31,7 @@ class SceneManager():
         self.pending.append(lambda: self._push(s))
 
     def pop(self) -> None:
-        self.pending.append(lambda: self._pop(s))
+        self.pending.append(lambda: self._pop())
 
     def replace(self, s: Scene) -> None:
         self.pending.append(lambda: self._replace(s))

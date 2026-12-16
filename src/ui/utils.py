@@ -21,15 +21,15 @@ def button_width(screen: Display, labels: list[str],
     return widest + edge
  
  
-def scene_row(screen: Display, cx: int, cy: int, label: str, target: str,
-              theme: type[ButtonTheme], w: int) -> ButtonRow:
+def scene_row(screen: Display, label: str, target: str,
+              theme: type[ButtonTheme]) -> ButtonRow:
     """A row with one button that switches to another scene."""
-    button = SceneButton(screen, cx, cy, label, MENU_SIZE, theme,
-                         target=target, w=w)
+    button = SceneButton(screen, label, MENU_SIZE, theme,
+                         target=target, w=button_width(screen, [label], theme))
     return ButtonRow([button])
  
  
-def on_off(screen: Display, cx: int, cy: int, label: str, key: str,
+def on_off(screen: Display, label: str, key: str,
            theme: type[ButtonTheme], settings: Settings,
            vocab: Vocab) -> ButtonRow:
     """A labelled row with ON and OFF buttons for one setting."""
@@ -44,7 +44,7 @@ def on_off(screen: Display, cx: int, cy: int, label: str, key: str,
     ], label=label)
  
  
-def settings_rows(screen: Display, cx: int, cy: int, gap: int,
+def settings_rows(screen: Display,
                   theme: type[ButtonTheme], settings: Settings,
                   vocab: Vocab) -> list[ButtonRow]:
     """Audio toggle, then buttons to cheats, language and back."""
@@ -53,12 +53,12 @@ def settings_rows(screen: Display, cx: int, cy: int, gap: int,
     back = vocab.get('common_back')
     w = button_width(screen, [cheats, lang, back], theme)
     return [
-        on_off(screen, cx, cy, vocab.get('settings_audio'),
+        on_off(screen, vocab.get('settings_audio'),
                'settings_audio', theme, settings, vocab),
-        scene_row(screen, cx, cy + gap, cheats, 'settings_cheats', theme, w),
-        scene_row(screen, cx, cy + gap * 2, lang, 'settings_language',
+        scene_row(screen, cheats, 'settings_cheats', theme, w),
+        scene_row(screen, lang, 'settings_language',
                   theme, w),
-        scene_row(screen, cx, cy + gap * 3, back, 'main_menu', theme, w),
+        scene_row(screen, back, 'main_menu', theme, w),
     ]
  
  
@@ -81,11 +81,11 @@ def language_rows(screen: Display, cx: int, cy: int, gap: int,
     back = vocab.get('common_back')
     w = button_width(screen, names + [back], theme)
     rows = [
-        ButtonRow([ToggleButton(screen, cx, cy + gap * i, name, MENU_SIZE,
+        ButtonRow([ToggleButton(screen, name, MENU_SIZE,
                                 theme, settings=settings, key='language',
                                 value=key, w=w)])
         for i, (key, name) in enumerate(zip(LANGUAGES, names))
     ]
-    rows.append(scene_row(screen, cx, cy + gap * len(LANGUAGES), back,
+    rows.append(scene_row(screen, back,
                           'main_menu', theme, w))
     return rows

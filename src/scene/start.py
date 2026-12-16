@@ -15,13 +15,13 @@ class StartScene(Scene):
         super().__init__(manager)
         self._objects: list[Object] = []
 
-    def build(self, screen: Display, theme: Theme) -> None:
+    def build(self, screen: Display, theme: Theme, vocab: Vocab) -> None:
         cx, cy = screen.center
-        title = TextObject(screen, "PAC MAN", cx, cy - 30,
+        title = TextObject(screen, vocab.get('main_title'), cx, cy - 30,
                            TextSize.HUGE, theme.TITLE, theme.TITLE)
-        sub = TextObject(screen, "[ by maavan-d and odschreu ]", cx, cy,
+        sub = TextObject(screen, vocab.get('subtitle'), cx, cy,
                          TextSize.SMALL, theme.HUD_TEXT, theme.TEXT)
-        action = TextObject(screen, "press any key to continue", cx,
+        action = TextObject(screen, vocab.get('common_press_key'), cx,
                             cy + 40, TextSize.BIG, theme.TEXT, theme.TEXT, blink=0.5)
         self._objects = [title, sub, action]
 
@@ -33,12 +33,12 @@ class StartScene(Scene):
     def handle_click(self, pos: tuple[int, int]) -> None:
         for obj in self._objects:
             obj.handle_click(pos)
-        self.manager.replace(MenuScene)
+        self.manager.replace(MenuScene(self.manager))
 
     def handle_key(self, event: pg.event.Event) -> None:
         for obj in self._objects:
             obj.handle_key(event)
-        self.manager.replace(MenuScene)
+        self.manager.replace(MenuScene(self.manager))
 
     def update(self, dt: float) -> None:
         for obj in self._objects:

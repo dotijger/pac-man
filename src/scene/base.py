@@ -13,8 +13,8 @@ if TYPE_CHECKING:
 class Scene(ABC):
 
     def __init__(self, manager: SceneManager) -> None:
-        self.manager = manager
-        self.built = False
+        self.manager: SceneManager = manager
+        self.built: bool = False
 
     def build(self, screen: Display) -> None:
         pass

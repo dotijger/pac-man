@@ -21,8 +21,8 @@ class Vocab:
         self._strings: dict[str, dict[str, str]] = {}
         self.languages: list[str] = []
         self.language = DEFAULT
-        self.set_language(language)
         self._load(path)
+        self.set_language(language)
 
     def _read_csv(self, path: Path) -> list[list[str]]:
         with open(path, newline="", encoding="utf-8") as f:
