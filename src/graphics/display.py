@@ -2,12 +2,14 @@
 the use of pygame graphical library transparent and comparison to MLX
 easier to evaluate."""
 
+
 from .theme import RGB, Theme
 import pygame as pg
 
 Surface = pg.Surface
 LW, LH = 640, 360
 
+from src.graphics.utils import load_image, upscale
 
 class Display:
 
@@ -60,6 +62,9 @@ class Display:
                 box.set_at((x, y), border if edge else fill)
         box.unlock()
         return box
+
+    def load(self, path: str) -> Surface:
+        return upscale(load_image(path), self._scale)
 
     def _convert_scale(self, pos: tuple[int, int]) -> tuple[int, int]:
         """Converts given position to logical scale equivalent"""

@@ -8,10 +8,13 @@ from src.scene.start import StartScene
 from src.clock.clock import Clock
 from src.graphics.theme import Theme
 from src.utils.vocab import Vocab
+from src.utils.assets import Assets
 
 class GameEngine:
 
-    def __init__(self, config: GameConfig, vocab_path: Path = Path('assets/texts/game_text.csv')) -> None:
+    def __init__(self, config: GameConfig,
+                 asset_path: Path = Path('assets'),
+                 vocab_path: Path = Path('assets/texts/game_text.csv')) -> None:
         pg.init()
         self.config = config
         self.screen = Display("Pac-Man")
@@ -19,13 +22,14 @@ class GameEngine:
         self.manager: SceneManager = SceneManager()
         self.clock: Clock = Clock()
         self.theme = Theme()
+        self.assets: Assets = Assets(asset_path, self.screen)
 
     def run(self) -> None:
         self.manager._push(StartScene(self.manager))
         while not self.manager.is_empty:
             scene = self.manager.current
             if not scene.built:
-                scene.build(self.screen, self.theme, self.vocab)
+                scene.build(self.screen, self.theme, self.vocab, self.assets)
                 scene.built = True
             dt = self.clock.tick(60)
             self.screen.get_events()

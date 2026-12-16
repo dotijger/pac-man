@@ -3,7 +3,7 @@ from src.graphics.display import Display
 from src.graphics.rect import Rect
 
 class Object(ABC):
-    """Base object where x and y are the pixel coordinates on the
+    """Base object where x and y are pixel coordinates on the
     display window."""
     def __init__(self, screen: Display, rect: Rect) -> None:
         self.screen: Display = screen
@@ -22,5 +22,5 @@ class Object(ABC):
         pass
 
     @abstractmethod
-    def draw(self, screen: Surface) -> None:
+    def draw(self, screen: Display) -> None:
         pass

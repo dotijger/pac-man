@@ -29,8 +29,9 @@ TEXT_PATH = 'texts/game_text.csv'
 
 
 class Assets:
-    def __init__(self, p: Path) -> None:
+    def __init__(self, p: Path, display: Display) -> None:
         self.folder = p
+        self._display = display
         self._check_assets()
         self.tiles: list[Surface] = [self._load(n) for n in TILES]
         self.ghost: dict[str, Surface] = {
@@ -58,7 +59,7 @@ class Assets:
             raise AssetError(f"{FONT_PATH} is not a valid font path.")
 
     def _load(self, file: str) -> Surface:
-        return load_image(self.folder / file)
+        return self._display.load(self.folder / file)
 
     def _load_player(self,
                      n: list[str],

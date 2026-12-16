@@ -15,7 +15,7 @@ class StartScene(Scene):
         super().__init__(manager)
         self._objects: list[Object] = []
 
-    def build(self, screen: Display, theme: Theme, vocab: Vocab) -> None:
+    def build(self, screen: Display, theme: Theme, vocab: Vocab, assets: Assets) -> None:
         cx, cy = screen.center
         title = TextObject(screen, vocab.get('main_title'), cx, cy - 30,
                            TextSize.HUGE, theme.TITLE, theme.TITLE)
