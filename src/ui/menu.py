@@ -90,7 +90,7 @@ class Menu(Panel):
         self._sync_focus()
 
     def _focused(self) -> ButtonObject:
-        return self.rows[self._row][self._col]
+        return self.rows[self._row].buttons[self._col]
 
     def take_action(self) -> str | None:
         action, self._action = self._action, None
