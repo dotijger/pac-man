@@ -30,6 +30,7 @@ class MenuTheme:
     BORDER: RGB = Palette.DARK_ORANGE
     BORDER_WIDTH: int = 2
     PADDING: int = 8
+    ROW_GAP: int = 8
 
 
 class Theme:

@@ -4,6 +4,8 @@ from typing import TYPE_CHECKING
 import pygame as pg
 
 from src.graphics.display import Display
+from src.utils.vocab import Vocab
+from src.utils.assets import Assets
 
 
 if TYPE_CHECKING:
@@ -13,10 +15,10 @@ if TYPE_CHECKING:
 class Scene(ABC):
 
     def __init__(self, manager: SceneManager) -> None:
-        self.manager = manager
-        self.built = False
+        self.manager: SceneManager = manager
+        self.built: bool = False
 
-    def build(self, screen: Display) -> None:
+    def build(self, screen: Display, vocab: Vocab, assets: Assets) -> None:
         pass
 
     @abstractmethod
