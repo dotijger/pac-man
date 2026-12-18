@@ -1,6 +1,7 @@
-"""Module that wraps all allowed pygame functions to make 
+"""odule that wraps all allowed pygame functions to make 
 the use of pygame graphical library transparent and comparison to MLX
 easier to evaluate."""
+
 
 from .theme import RGB, Theme
 import pygame as pg
@@ -8,6 +9,7 @@ import pygame as pg
 Surface = pg.Surface
 LW, LH = 640, 360
 
+from src.graphics.utils import load_image, upscale
 
 class Display:
 
@@ -31,7 +33,7 @@ class Display:
       
         self._scale = self.get_scale()
         pg.display.set_caption(title)
-        self._screen = pg.display.set_mode((LW * self._scale, LH * self._scale))
+        self._screen = pg.display.set_mode((LW * self._scale, LH * self._scale), pg.FULLSCREEN)
 
         from src.graphics.text import TextRenderer
         self.text_render: TextRenderer = TextRenderer(self._scale)
@@ -50,16 +52,19 @@ class Display:
         """Makes a box (Surface) to use to draw on the screen.
         Equivalent to mlx_set_image and mlx_get_data_addr"""
         width = lw * self._scale
-        heigth = lh * self._scale
+        height = lh * self._scale
         bw = border_width * self._scale
-        box = Surface((width, heigth))
+        box = Surface((width, height))
         box.lock()
         for y in range(height):
             for x in range(width):
-                edge = x < bw or x >= width - bw or y < b or y >= height - bw
+                edge = x < bw or x >= width - bw or y < bw or y >= height - bw
                 box.set_at((x, y), border if edge else fill)
         box.unlock()
         return box
+
+    def load(self, path: str) -> Surface:
+        return upscale(load_image(path), self._scale)
 
     def _convert_scale(self, pos: tuple[int, int]) -> tuple[int, int]:
         """Converts given position to logical scale equivalent"""
@@ -69,7 +74,7 @@ class Display:
     def get_scale(self) -> int:
         """Calculates appopriate scale for desktop size of end user."""
         dw, dh = pg.display.get_desktop_sizes()[0]
-        margin = 100
+        margin = 0
         scale = max(1, min((dw - margin) // LW, (dh - margin) // LH))
         return scale
 
