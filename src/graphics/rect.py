@@ -53,5 +53,3 @@ class Rect:
                      (self.x,  self.y + self.h),
                      (self.x + self.w,  self.y),
                      (self.x + self.w,  self.y + self.h)))
-
-

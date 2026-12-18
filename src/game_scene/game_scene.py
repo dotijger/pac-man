@@ -25,47 +25,77 @@ class Group():
         self.entities.append(entity)
         entity.groups.add(self)
 
+    def remove_from_group(self, entity: Game_Object):
+        self.entities.remove(entity)
+        entity.groups.remove(self)
+
     def __iter__(self):
         return iter(self.entities)
 
 class Game_Scene(Scene):
+    groups: dict[str, Group] = {
+        "all": Group(),
+        "player": Group(),
+        "enemy": Group(),
+        "collectible": Group()
+    }
+    move_events: dict[int, Direction] = {
+        pygame.K_w: Direction.NORTH,
+        pygame.K_a: Direction.WEST,
+        pygame.K_s: Direction.SOUTH,
+        pygame.K_d: Direction.EAST,
+        }
 
     def __init__(self, manager: SceneManager) -> None:
         super().__init__(manager)
+        self.config: GameConfig = self.manager.config
         self.level_gen: MazeGenerator = MazeGenerator(
-            width=self.manager.config.width,
-            height=self.manager.config.height,
+            width=self.config.width,
+            height=self.config.height,
             entry_cell=(0,0),
             exit_cell=(0,1),
             perfect=False,
-            seed=self.manager.config.seed)
+            seed=self.config.seed)
         self.score: int = 0
         self.level: int = 0
-        self.levels: int | list[LevelConfig] = self.manager.config.level
+        self.levels: int | list[LevelConfig] = self.config.level
+        self.set_level_data()
         self.lives: int  = config.lives
-        self.groups: dict[str, list[Game_Object]] = {
-            "player": [],
-            "ghosts": [],
-            "pac_gum": [],
-        }
         self.entities: list[Game_Object] = []
         self.player_direction: Direction = Direction.NEUTRAL
-        self.move_events: dict[int, Direction] = {
-            pygame.K_w: Direction.NORTH,
-            pygame.K_a: Direction.WEST,
-            pygame.K_s: Direction.SOUTH,
-            pygame.K_d: Direction.EAST,
-        }
+
+    def set_level_data(self):
+        if isinstance(self.level, int):
+            self.level_data = LevelConfig(
+                width=self.config.width,
+                height=self.config.height,
+                seed=self.config.seed,
+                pacgum=self.config.pacgum,
+                level_max_time=self.config.level_max_time
+            )
 
     def gen_new_level(self):
         if not isinstance(self.levels, list):
-            self.level_gen._seed = self.manager.config.seed + self.level
+            self.level_data.seed += 1
+            self.level_gen._seed = self.level_data.seed
         else:
-            level_data = self.levels[self.level]
-            self.level_gen._width = level_data.width
-            self.level_gen._height = level_data.height
-            self.level_gen._seed = level_data.seed
+            self.level_data = self.levels[self.level]
+            self.level_gen._width = self.level_data.width
+            self.level_gen._height = self.level_data.height
+            self.level_gen._seed = self.level_data.seed
         self.level_gen.generate()
+
+    def initiate_entities(self):
+        width = self.level_data.width
+        height = self.level_data.height
+        corners = {
+            "NW": (0,0),
+            "NE": (width, 0),
+            "SW": (0, height),
+            "SE": (width, height)
+        }
+        tile_count = width * height - len(self.level_gen.pattern_cells)
+        
 
     def update(self, dt: float) -> None:
         player = self.groups["player"][0]
