@@ -3,6 +3,7 @@ from typing import Any, Protocol
 from pydantic import BaseModel, model_validator
 from src.graphics.rect import Rect
 from src.scene.base import Scene
+from src.game_scene.game_scene import Group
 from src.utils.math import Vector2
 
 import pygame as pg
@@ -28,6 +29,7 @@ class Map_Scene(Protocol):
 class Game_Object(ABC):
     layer: Game_Layer = Game_Layer.UI
     position: Vector2
+    groups: set[Group] = set()
 
     def __init__(self, img: pg.Surface, pos: Vector2) -> None:
         self.image = img
@@ -36,10 +38,13 @@ class Game_Object(ABC):
             surfarray.array2d(self.image) > 0, self.layer.value, 0)
         rect = img.get_rect()
         # self.rect = Rect(rect.left, rect.top, rect.width, rect.height)
-        
 
     def draw(self) -> None:
         # draw based on pos
+        pass
+
+    @abstractmethod
+    def update(self) -> None:
         pass
 
     @abstractmethod
@@ -47,8 +52,10 @@ class Game_Object(ABC):
         # input event resolution ie movement and clicking. plus potential hit_reg
         pass
 
-    def print_array(self):
-        print(self.array)
+    def kill(self):
+        for group in self.groups:
+            group.remove_from_group(self)
+        self.groups.clear()
 
 
 class Ui_Object(Game_Object):

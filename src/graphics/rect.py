@@ -47,3 +47,11 @@ class Rect:
             self.x = cx - self.w // 2
         if cy:
             self.y = cy - self.h // 2
+
+    def __iter__(self):
+        return iter(((self.x, self.y),
+                     (self.x,  self.y + self.h),
+                     (self.x + self.w,  self.y),
+                     (self.x + self.w,  self.y + self.h)))
+
+
