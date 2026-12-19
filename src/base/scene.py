@@ -1,6 +1,13 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
 from abc import ABC, abstractmethod
-from src.scene.manager import SceneManager
-from src.base.object import BaseObject, BaseInteractable
+
+if TYPE_CHECKING:
+    from src.utils.context import Context
+    from src.graphics.display import Display
+    from src.scene.manager import SceneManager
+    from src.base.object import BaseObject, BaseInteractable
+
 
 class Scene(ABC):
     """Refined base scene class, parent class of
@@ -13,7 +20,7 @@ class Scene(ABC):
         self.focus: BaseInteractable | None = None
 
     @abstractmethod
-    def build(self) -> None:
+    def build(self, context: Context) -> None:
         """Every scene needs a build method as it gets
         built for the first time, or when it gets
         reloaded for a language change."""
