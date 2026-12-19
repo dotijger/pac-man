@@ -13,16 +13,15 @@ class BaseObject(ABC):
     called on every object of the game. Every object needs to be
     able to be drawn and updated based on time since start of the game."""
 
-    def __init__(self, screen: Display, rect: Rect) -> None:
-        self.screen: Display = screen
+    def __init__(self, rect: Rect) -> None:
         self.rect = rect
 
-    @abstractmethod
     def update(self, dt: float) -> None:
-        pass
+        """Updates based on frame, default = nothing"""
 
     @abstractmethod
     def draw(self, screen: Display) -> None:
+        """Draws to the screen, mandatory for every object in game."""
         pass
 
 
@@ -30,15 +29,12 @@ class BaseInteractable(BaseObject):
     """Base object child class with added functionality of 
     interaction / handling user input."""
 
-    @abstractmethod
     def handle_mouse(self, pos: tuple[int, int]) -> None:
         pass
 
-    @abstractmethod
     def handle_click(self, pos: tuple[int, int]) -> None:
         pass
 
-    @abstractmethod
     def handle_key(self, event: pg.event.Event) -> None:
         pass
 
@@ -47,38 +43,46 @@ class BaseMovable(BaseObject):
     """Base object child class with added functionality of
     being a movable object based on direction."""
     
-    def __init__(self, screen: Display, rect: Rect,
+    def __init__(self, rect: Rect, pos: Vector2, speed: float,
                  direction: Direction = Direction.UP) -> None:
-        super().__init__(screen, rect)
+        super().__init__(rect)
+        self.pos = pos
+        self.speed = speed
         self.direction: Direction = direction
 
     def change_direction(self, direction: Direction) -> None:
         self.direction = direction
 
+    def step(self, dt: float) -> None:
+        """Advance pos along the current set direction."""
+        d = self.speed * dt
+        self.pos.x += self.direction.dx * d
+        self.pos.y += self.direction.dy * d
 
-class BaseCollision(BaseObject):
-    """Base object child class with added functionality of
-    being a collidable object based on rect position."""
+    def sync_rect(self, x: int, y: int) -> None:
+        """Place the rect's centre at pixel (x, y).
+        Necessary that if pos x,y are used, they are first converted
+        to x,y in pixels, not cells.
+        Only maze/board knows origin / tile size."""
+        self.rect.move_to(x, y)
 
-    def __init__(self, screen: Display, rect: Rect, pos: Vector2) -> None:
-        super().__init__(screen, rect)
-        self.pos = self.pixel_to_vector(self.rect.x, self.rect.y)
+class Collidable:
+    """MIX IN -- not a baseobject child class.
 
-    def _update_rect_position(self) -> None:
-        """Checks the current self.pos vector2 position and
-        makes sure the rect object is updated accordingly so
-        drawing is correct."""
+    It only adds behavior to an object class and expects the class
+    it is mixed into to set self.pos (vector2/maze cells)"""
+    pos: Vector2
+    radius: float = 0.4 # in cells; override per class if needed
     
-    def collision(self, pos: tuple[int, int]) -> bool:
-        """Checks whether the x and y PIXEL coordinates are within the rect
-        of the object."""
-        return self.rect.contains(pos)
+    def collides(self, other: "Collidable") -> bool:
+        """Checks whether this collidable object collides
+        with another collidable object."""
+        dx = self.pos.x - other.pos.x
+        dy = self.pos.y - other.pos.y
+        r = self.radius + other.radius
+        return dx * dx + dy * dy < r * r
 
-    def vector_to_pixel(self, pos: Vector2) -> tuple[int, int]:
-        """Returns x,y pixel coordinates of the object
-        based on the vector2 position of the object."""
-
-
-    def pixel_to_vector(self, pos: tuple[int, int]) -> Vector2:
-        """Returns the vector2 position based on the x,y
-        pixel coordinates given."""
+    def cell(self) -> tuple[int, int]:
+        """The maze cell this object is mainly in"""
+        return round(self.pos.x), round(self.pos.y)
+       
