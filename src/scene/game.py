@@ -3,12 +3,14 @@ from src.scene.manager import SceneManager
 #from src.scene.settings import SettingsScene
 #from src.scene.end import WinScene, LoseScene
 from src.ui.menu import Menu
-from src.ui.base import Object
+from src.base.object import BaseObject
 from src.utils.vocab import Vocab
 from src.utils.assets import Assets
 from src.utils.highscore import HighScore
 from src.graphics.display import Display, Surface
 from src.graphics.rect import Rect
+from src.graphics import keys
+from src.graphics.theme import Theme
 from src.parsing.config import LevelConfig, GameConfig
 from src.ui.utils import scene_row
 
@@ -26,7 +28,7 @@ def get_maze(w: int, h: int, seed: int) -> list[list[int]]:
     return mg.maze
 
 
-class Game(Object):
+class Game(BaseObject):
 
     def __init__(self, screen: Display, rect: Rect,
                  config: GameConfig,
@@ -134,17 +136,17 @@ class GameScene(Scene):
             self.menu.handle_mouse(pos)
             self.handle_action(self.menu.take_action())
 
-    def handle_key(self, event: pg.event.Event) -> None:
+    def handle_key(self, key: int) -> None:
         if self.paused:
             # do we want to be able to esc in pause menu and then go back to main menu?
-            self.menu.handle_key(event)
+            self.menu.handle_key(key)
         else:
-            if event.key in keys.BACK:
+            if key in keys.BACK:
                 if not self.paused:
                     self.handle_action('pause')
                 else:
                     self.handle_action('play')
-            self.game.handle_key(event)
+            self.game.handle_key(key)
 
     def update(self, dt: float) -> None:
         self.clock -= dt

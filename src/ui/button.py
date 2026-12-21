@@ -1,4 +1,4 @@
-from .base import Object
+from src.base.object import BaseObject
 from src.graphics.rect import Rect
 from src.graphics.display import Display, Surface
 from src.graphics.theme import ButtonTheme
@@ -8,7 +8,7 @@ from src.ui.text import TextObject
 from abc import abstractmethod
 
 
-class ButtonObject(Object):
+class ButtonObject(BaseObject):
  
     def __init__(self,
                  screen: Display,
@@ -26,7 +26,7 @@ class ButtonObject(Object):
             w = screen.text_render.width(label, size) + edge
         if h is None:
             h = screen.text_render.height(size) + edge
-        super().__init__(screen, Rect.from_center(0, 0, w, h))
+        super().__init__(Rect.from_center(0, 0, w, h))
         self.text = TextObject(screen, label, 0, 0, size,
                                theme.TEXT, theme.TEXT_FOCUS)
         self.theme = theme

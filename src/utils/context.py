@@ -17,4 +17,4 @@ class Context:
     vocab: Vocab
     assets: Assets
     config: GameConfig
-    settings Settings
+    settings: Settings

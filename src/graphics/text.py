@@ -1,7 +1,7 @@
 from src.utils.assets import ABS_FONT_PATH
-from .display import Surface
+from src.graphics.display import Display, Surface
 from src.error import AssetError
-from src.graphics.theme import Theme
+from src.graphics.theme import Theme, RGB
 
 import pygame as pg
 from pathlib import Path
