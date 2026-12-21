@@ -11,7 +11,8 @@ class ManagerError(Exception):
 
 class SceneManager():
 
-    def __init__(self) -> None:
+    def __init__(self, config: GameConfig) -> None:
+        self.config: GameConfig = config
         self.stack: list[Scene] = []
         self.pending: list[Callable[[], None]] = []
 

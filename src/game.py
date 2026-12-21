@@ -19,10 +19,12 @@ class GameEngine:
         self.config = config
         self.screen = Display("Pac-Man")
         self.vocab = Vocab(vocab_path, config.language)
-        self.manager: SceneManager = SceneManager()
+        self.manager: SceneManager = SceneManager(config)
         self.clock: Clock = Clock()
         self.theme = Theme()
         self.assets: Assets = Assets(asset_path, self.screen)
+        self.mouse_visible: bool = False
+        self.mouse_pos: tuple[int, int] | None = None
 
     def run(self) -> None:
         self.manager._push(StartScene(self.manager))
@@ -34,11 +36,23 @@ class GameEngine:
             dt = self.clock.tick(60)
             self.screen.get_events()
             scene.handle_mouse(self.screen.mouse_pos())
+            if self.mouse_pos is None:
+                self.mouse_pos = self.screen.mouse_pos()
+            else:
+                if self.mouse_pos != self.screen.mouse_pos():
+                    self.mouse_visible = True
+                    self.mouse_pos = self.screen.mouse_pos()
             for event in self.screen.key_events():
+                self.mouse_visible = False
                 scene.handle_key(event)
             for click in self.screen.click_events():
+                self.mouse_visible = True
                 scene.handle_click(click)
             scene.update(dt)
+            if self.mouse_visible:
+                pg.mouse.set_visible(True)
+            else:
+                pg.mouse.set_visible(False)
             self.screen.clear()
             scene.draw(self.screen)
             pg.display.flip()

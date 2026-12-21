@@ -1,4 +1,5 @@
 from src.scene.base import Scene
+from src.scene.game import GameScene
 from src.ui.base import Object
 from src.scene.manager import SceneManager
 from src.graphics.display import Display, Surface
@@ -147,7 +148,7 @@ class MenuScene(Scene):
 
     def handle_action(self, action: str | None) -> None:
         if action == 'game':
-            self.manager.replace(GameScene)
+            self.manager.replace(GameScene(self.manager))
         elif action == 'how to':
             self.manager.replace(InstructionScene)
         elif action == 'main_settings':
