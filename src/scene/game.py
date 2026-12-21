@@ -26,14 +26,18 @@ def get_maze(w: int, h: int, seed: int) -> list[list[int]]:
     mg.generate()
     return mg.maze
 
+class Hud(BaseObject):
 
-class Game(BaseObject):
+
+class GameHud(BaseObject):
 
     def __init__(self, screen: Display, rect: Rect,
                  config: GameConfig,
                  vocab: Vocab, assets: Assets, level_no: int) -> None:
         super().__init__(screen, rect)
         self.maze: list[list[int]] = get_maze(config.width, config.height, config.seed)
+        self.game: Game = Game()
+        self.hud: Hud = Hud()
         self.assets: Assets = assets
         self.maze_w: int = config.width
         self.maze_h: int = config.height
@@ -51,11 +55,14 @@ class Game(BaseObject):
                 screen.draw(self.assets.tiles[cell], ox + gx * 16, oy + gy * 16)
 
     def draw(self, screen: Display) -> None:
-        screen.draw(sel)
         self._draw_maze(screen)
+        self.game.draw(screen)
+        self.hud.draw(screen)
 
     def update(self, dt: float) -> None:
-        pass
+        self.game.update(dt)
+        self.hud.update(dt)
+
 
 class GameScene(Scene):
 
@@ -63,8 +70,7 @@ class GameScene(Scene):
         super().__init__(manager) # super already assigns built = False and manager
         self._objects: list[BaseObject] = []
         self.config: GameConfig = manager.context.config
-
-        self.game: Game
+        self.game_hud: GameHud
         self.menu: Menu
         self.lives: int = self.config.lives
         self.level: int = 1
@@ -158,11 +164,14 @@ class GameScene(Scene):
             else:
                 self.lose()
         if self.paused:
+            self.gamehud.game.pause()
             return
-        self.game.update(dt)
+        self.gamehud.update(dt)
+        self.menu_title.update(dt)
 
     def draw(self, screen: Display) -> None:
-        if self.paused:
-            self.menu.draw(screen)
         self.game.draw(screen)
-
+        if self.paused:
+            screen.draw_overlay(140)
+            self.menu_title.draw(screen)
+            self.menu.draw(screen)
