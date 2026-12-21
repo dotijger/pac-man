@@ -4,7 +4,7 @@ from src.graphics.display import Display, Surface
 from src.graphics.theme import Theme, RGB, ButtonTheme
 from src.graphics.text import TextSize
 
-class TextObject(Object):
+class TextObject(BaseObject):
 
     def __init__(self,
                  screen: Display,
@@ -24,7 +24,7 @@ class TextObject(Object):
             rect = Rect.from_center(x, y, w, h)
         else:
             rect = Rect(x, y, w, h)
-        super().__init__(screen, rect)
+        super().__init__(rect)
         self.text = text
         self.size = size
         self.color = color
