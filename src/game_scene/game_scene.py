@@ -95,7 +95,10 @@ class Game_Scene(Scene):
             "SE": (width, height)
         }
         tile_count = width * height - len(self.level_gen.pattern_cells)
-        
+        if self.level_data.pacgum > tile_count:
+            # maybe raise error // print error to log or sth
+            self.level_data.pacgum = tile_count
+            
 
     def update(self, dt: float) -> None:
         player = self.groups["player"][0]
