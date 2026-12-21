@@ -1,4 +1,4 @@
-from .base import Object
+from src.base.object import BaseObject
 from src.graphics.rect import Rect
 from src.graphics.display import Display, Surface
 from src.graphics.theme import Theme, RGB, ButtonTheme

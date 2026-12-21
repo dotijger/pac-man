@@ -152,7 +152,7 @@ class Display:
             if e.type == pg.QUIT:
                 self.quit = True
             elif e.type == pg.KEYDOWN:
-                self._keys.append(e)
+                self._keys.append(e.key)
             elif e.type == pg.MOUSEBUTTONDOWN and e.button == 1:
                 self._clicks.append(self._convert_scale(e.pos))
 

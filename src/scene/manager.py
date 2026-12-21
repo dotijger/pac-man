@@ -1,8 +1,9 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
+from collections.abc import Callable
 
 if TYPE_CHECKING:
-    from .base import Scene
+    from src.base.scene import Scene
     from src.utils.context import Context
 
 SceneFactory = Callable[..., "Scene"]
@@ -54,7 +55,7 @@ class SceneManager:
 
     def push(self, name: str, **kwargs: Any) -> None:
         scene = self._make(name, kwargs)
-        self.pending.append(lambda: self._push(s))
+        self.pending.append(lambda: self._push(scene))
 
     def pop(self, name: str, **kwargs: Any) -> None:
         scene = self._make(name, kwargs)
@@ -62,7 +63,7 @@ class SceneManager:
 
     def replace(self, name: str, **kwargs: Any) -> None:
         scene = self._make(name, kwargs)
-        self.pending.append(lambda: self._replace(s))
+        self.pending.append(lambda: self._replace(scene))
 
     def quit(self) -> None:
         """Empty the stack"""

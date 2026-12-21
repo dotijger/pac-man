@@ -2,7 +2,7 @@ from src.ui.button import ButtonObject
 from src.graphics.display import Display
 from src.graphics.theme import MenuTheme
 from src.graphics.rect import Rect
-from src.base.object import BaseObject
+from src.base.object import BaseObject, BaseInteractable
 import src.graphics.keys as keys
 
 SPACING = 8
@@ -60,7 +60,7 @@ class Menu(BaseInteractable):
         self._place_rows(cx, cy, theme.ROW_GAP)
         edge = 2 * (theme.PADDING + theme.BORDER_WIDTH)
         rect = Rect.union([r.rect for r in rows]).inflate(edge, edge)
-        super().__init__(screen, rect, theme)
+        super().__init__(rect)
         self.panel = Panel(rect, theme)
         self._row = -1
         self._col = -1

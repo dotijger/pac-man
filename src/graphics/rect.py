@@ -15,7 +15,7 @@ class Rect:
         return cls(x, y, w, h)
 
     @classmethod
-    def union(cls, rects: list[Rect]) -> Self:
+    def union(cls, rects: list['Rect']) -> Self:
         left = min(r.x for r in rects)
         top = min(r.y for r in rects)
         right = max(r.x + r.w for r in rects)
