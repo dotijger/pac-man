@@ -41,9 +41,6 @@ class GameEngine:
         self.manager._push(StartScene(self.manager))
         while not self.manager.is_empty:
             scene = self.manager.current
-            if not scene.built:
-                scene.build(self.context)
-                scene.built = True
             dt = self.clock.tick(60)
             self.screen.get_events()
             scene.handle_mouse(self.screen.mouse_pos())

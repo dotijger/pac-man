@@ -1,4 +1,5 @@
 from src.ui.button import ButtonObject
+from src.ui.text import TextObject
 from src.graphics.display import Display
 from src.graphics.theme import MenuTheme
 from src.graphics.rect import Rect
@@ -54,26 +55,28 @@ class Menu(BaseInteractable):
     It owns the focus (which button is focused on) and the input (changes made
     by the selecting of buttons)."""
 
-    def __init__(self, screen: Display, cx: int, cy: int, rows: list[ButtonRow],
+    def __init__(self, screen: Display, cx: int, cy: int, items: list[ButtonRow | TextObject],
                  theme: MenuTheme, back: str | None = None) -> None:
-        self.rows = rows
-        self._place_rows(cx, cy, theme.ROW_GAP)
+        self.items = items
+        self.rows = [i for i in items if isinstance(i, ButtonRow)]
+        self._place_items(cx, cy, theme.ROW_GAP)
         edge = 2 * (theme.PADDING + theme.BORDER_WIDTH)
-        rect = Rect.union([r.rect for r in rows]).inflate(edge, edge)
+        rect = Rect.union([i.rect for i in items]).inflate(edge, edge)
         super().__init__(rect)
         self.panel = Panel(rect, theme)
         self._row = -1
         self._col = -1
         self._action: str | None = None
         self._back = back
+        self._hovered = False
         self._sync_focus()
 
-    def _place_rows(self, cx: int, cy: int, gap: int) -> None:
-        total = sum(r.rect.h for r in self.rows) + gap * (len(self.rows) - 1)
+    def _place_items(self, cx: int, cy: int, gap: int) -> None:
+        total = sum(i.rect.h for i in self.items) + gap * (len(self.items) - 1)
         y = cy - total // 2
-        for row in self.rows:
-            row.move_to(cx, y + row.rect.h // 2)
-            y += row.rect.h + gap
+        for item in self.items:
+            item.move_to(cx, y + item.rect.h // 2)
+            y += item.rect.h + gap
 
 
     def _sync_focus(self) -> None:
@@ -83,6 +86,9 @@ class Menu(BaseInteractable):
 
 
     def _move(self, r: int, c: int) -> None:
+        if not self.rows:
+            return
+        self._hovered = False
         self._row = (self._row + r) % len(self.rows)
         row_len = len(self.rows[self._row].buttons)
         self._col = min(self._col, row_len - 1)
@@ -98,8 +104,8 @@ class Menu(BaseInteractable):
 
     def draw(self, screen: Display) -> None:
         self.panel.draw(screen)
-        for row in self.rows:
-            row.draw(screen)
+        for item in self.items:
+            item.draw(screen)
 
     def handle_key(self, key: int) -> None:
         if key in keys.UP:
@@ -121,8 +127,13 @@ class Menu(BaseInteractable):
             for c, button in enumerate(row.buttons):
                 if button.hits(pos):
                     self._row, self._col = r, c
+                    self._hovered = True
                     self._sync_focus()
                     return
+        if self._hovered:
+            self._row, self._col = -1, -1
+            self._hovered = False
+            self._sync_focus()
 
 
     def handle_click(self, pos: tuple[int, int]) -> None:

@@ -1,9 +1,8 @@
 from src.scene.base import Scene
 from src.scene.manager import SceneManager
-#from src.scene.settings import SettingsScene
-#from src.scene.end import WinScene, LoseScene
 from src.ui.menu import Menu
 from src.base.object import BaseObject
+from src.utils.context import Context
 from src.utils.vocab import Vocab
 from src.utils.assets import Assets
 from src.utils.highscore import HighScore
@@ -62,15 +61,17 @@ class GameScene(Scene):
 
     def __init__(self, manager: SceneManager) -> None:
         super().__init__(manager) # super already assigns built = False and manager
-        self._objects: list[Object] = []
+        self._objects: list[BaseObject] = []
+        self.config: GameConfig = manager.context.config
+
         self.game: Game
         self.menu: Menu
-        self.lives: int = manager.config.lives
+        self.lives: int = self.config.lives
         self.level: int = 1
-        self.final_level: int = manager.config.level
-        self.score: HighScore = HighScore(manager.config.highscore_filename)
+        self.final_level: int = self.config.level
+        self.score: HighScore = HighScore(self.config.highscore_filename)
         self.paused: bool = False
-        self.time: float = manager.config.level_max_time
+        self.time: float = self.config.level_max_time
         self.clock: float = self.time
 
     def out_of_time(self) -> None:
@@ -96,22 +97,22 @@ class GameScene(Scene):
             self.level += 1
             self.rebuild()
 
-    def build(self, screen: Display, theme: Theme, vocab: Vocab, assets: Assets) -> None:
-        self.game = Game(screen, self.manager.config,
-                         vocab, assets, self.level)
-
-        resume = scene_row(screen, vocab.get('pause_resume'),
-                           'play', theme.BUTTON)
-        settings = scene_row(screen, vocab.get('menu_settings'),
-                             'settings', theme.BUTTON)
-        quit_menu = scene_row(screen, vocab.get('pause_quit_menu'),
-                              'quit_menu', theme.BUTTON)
-        quit_desktop = scene_row(screen, vocab.get('pause_quit_desktop'),
-                                 'quit_full', theme.BUTTON)
+    def build(self, context: Context) -> None:
+        s, v, t, a = context.screen, context.vocab, context.theme, context.assets
+        self.game = Game(s, Rect.from_center(), self.config,
+                         v, a, self.level)
+        # this is where i left off -- in gamescene figuring out both how to give game a rect / thinking of how to do layout - think logical W and H!)
+        resume = scene_row(s, v.get('pause_resume'),
+                           'play', t.BUTTON)
+        settings = scene_row(s, v.get('menu_settings'),
+                             'settings', t.BUTTON)
+        quit_menu = scene_row(s, v.get('pause_quit_menu'),
+                              'quit_menu', t.BUTTON)
+        quit_desktop = scene_row(s, v.get('pause_quit_desktop'),
+                                 'quit_full', t.BUTTON)
         rows = [resume, settings, quit_menu, quit_desktop]
         cx, cy = screen.center
-        self.menu = Menu(screen, cx, cy, rows, theme.MENU)
-        self.built = True
+        self.menu = Menu(screen, cx, cy, rows, t.MENU)
 
     def handle_action(self, action: str | None) -> None:
         if action == 'pause':
@@ -119,10 +120,9 @@ class GameScene(Scene):
         elif action == 'play':
             self.paused = False
         elif action == 'settings':
-            self.manager.push(SettingsScene(self.manager))
+            self.manager.push('settings')
         elif action == 'quit_menu':
-            from src.scene.menu import MenuScene
-            self.manager.replace(MenuScene(self.manager))
+            self.manager.replace('menu')
         elif action == 'quit_full':
             self.manager.pop()
 

@@ -9,8 +9,6 @@ class TextObject(BaseObject):
     def __init__(self,
                  screen: Display,
                  text: str,
-                 x: int,
-                 y: int,
                  size: TextSize,
                  color: RGB,
                  focus: RGB,
@@ -21,9 +19,9 @@ class TextObject(BaseObject):
         w = screen.text_render.width(text, size)
         h = screen.text_render.height(size)
         if centered:
-            rect = Rect.from_center(x, y, w, h)
+            rect = Rect.from_center(0, 0, w, h)
         else:
-            rect = Rect(x, y, w, h)
+            rect = Rect(0, 0, w, h)
         super().__init__(rect)
         self.text = text
         self.size = size
@@ -33,6 +31,9 @@ class TextObject(BaseObject):
         self.blink = blink
         self._timer = 0.0
         self.visible = True
+
+    def move_to(self, cx: int, cy: int) -> None:
+        self.rect.move_to(cx, cy)
 
     def update(self, dt: float) -> None:
         if self.blink is None:
