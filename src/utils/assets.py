@@ -1,4 +1,5 @@
 from src.graphics import Surface, load_image
+from src.graphics.display import Display
 from src.error import AssetError
 from src.utils.vocab import Vocab
 

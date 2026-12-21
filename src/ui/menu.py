@@ -2,10 +2,8 @@ from src.ui.button import ButtonObject
 from src.graphics.display import Display
 from src.graphics.theme import MenuTheme
 from src.graphics.rect import Rect
-from src.ui.base import Object
+from src.base.object import BaseObject, BaseInteractable
 import src.graphics.keys as keys
-
-import pygame as pg
 
 SPACING = 8
 
@@ -32,25 +30,26 @@ class ButtonRow:
         for button in self.buttons:
             button.draw(screen)
 
-class Panel(Object):
+class Panel(BaseObject):
 
     def __init__(self,
-                 screen: Display,
                  rect: Rect,
                  theme: MenuTheme) -> None:
         """Panel object init. A filled box with a border."""
-        super().__init__(screen, rect)
+        super().__init__(rect)
         self.theme = theme
-        self._box = screen.make_box(rect.w, rect.h,
-                              self.theme.FILL, self.theme.BORDER,
-                              self.theme.BORDER_WIDTH)
+        self._box: Surface | None = None
 
     def draw(self, screen: Display) -> None:
         """Mandatory draw method, draws the panel box."""
+        if self._box is None:
+            self._box = screen.make_box(
+                    self.rect.w, self.rect.h, self.theme.FILL,
+                    self.theme.BORDER, self.theme.BORDER_WIDTH)
         screen.draw(self._box, self.rect.x, self.rect.y)
 
 
-class Menu(Panel):
+class Menu(BaseInteractable):
     """A class that holds a panel. A menu has authority over user input.
     It owns the focus (which button is focused on) and the input (changes made
     by the selecting of buttons)."""
@@ -61,7 +60,8 @@ class Menu(Panel):
         self._place_rows(cx, cy, theme.ROW_GAP)
         edge = 2 * (theme.PADDING + theme.BORDER_WIDTH)
         rect = Rect.union([r.rect for r in rows]).inflate(edge, edge)
-        super().__init__(screen, rect, theme)
+        super().__init__(rect)
+        self.panel = Panel(rect, theme)
         self._row = -1
         self._col = -1
         self._action: str | None = None
@@ -97,22 +97,22 @@ class Menu(Panel):
         return action
 
     def draw(self, screen: Display) -> None:
-        super().draw(screen)
+        self.panel.draw(screen)
         for row in self.rows:
             row.draw(screen)
 
-    def handle_key(self, e: pg.event.Event) -> None:
-        if e.key in keys.UP:
+    def handle_key(self, key: int) -> None:
+        if key in keys.UP:
             self._move(-1, 0)
-        elif e.key in keys.DOWN:
+        elif key in keys.DOWN:
             self._move(1, 0)
-        elif e.key in keys.LEFT:
+        elif key in keys.LEFT:
             self._move(0, -1)
-        elif e.key in keys.RIGHT:
+        elif key in keys.RIGHT:
             self._move(0, 1)
-        elif e.key in keys.CONFIRM:
+        elif key in keys.CONFIRM:
             self._action = self._focused().activate()
-        elif e.key in keys.BACK:
+        elif key in keys.BACK:
             if self._back:
                 self._action = self._back
 
