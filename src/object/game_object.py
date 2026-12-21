@@ -1,6 +1,8 @@
 from abc import ABC, abstractmethod
 from typing import Any, Protocol
 from pydantic import BaseModel, model_validator
+from src.base.object import BaseMovable, BaseObject, Collidable, BaseInteractable
+from src.base.direction import Direction
 from src.graphics.rect import Rect
 from src.scene.base import Scene
 from src.game_scene.game_scene import Group
@@ -25,6 +27,31 @@ class Game_Layer(Enum):
 
 class Map_Scene(Protocol):
     map: list[list[int]]
+
+class Pac_Man(BaseMovable, BaseInteractable, Collidable):
+    layer = Game_Layer.PLAYER
+    move_keys: dict[int, Direction] = {
+        pg.K_w : Direction.UP,
+        pg.K_a : Direction.LEFT,
+        pg.K_s : Direction.DOWN,
+        pg.K_d : Direction.RIGHT
+    }
+
+    def handle_key(self, event: pg.Event) -> None:
+        if event.type in self.move_keys.keys():
+            self.direction = self.move_keys[event.type]
+        
+
+
+class Ghost(BaseMovable, Collidable):
+    pass
+
+
+class Collectible(BaseObject, Collidable):
+    layer = Game_Layer.COLLECTIBLE
+
+    def handle_event(self, event: pg.Event):
+        pass
 
 class Game_Object(ABC):
     layer: Game_Layer = Game_Layer.UI
@@ -167,17 +194,3 @@ class Navigator(ABC, BaseModel):
         if not cell_value >> 3 & 1:
             new_coords = Vector2(x - 1, y)
             self.check_and_store_cell(cell, dest, new_coords)
-
-
-class Ghost(Game_Object, Moveable):
-    layer = Game_Layer.GHOSTS
-
-    def handle_event(self, event: pg.Event):
-        pass
-
-
-class Pac_Man(Game_Object, Moveable):
-    layer = Game_Layer.PLAYER
-
-    def handle_event(self, event: pg.Event):
-        pass
