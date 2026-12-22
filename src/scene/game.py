@@ -12,41 +12,31 @@ from src.graphics import keys
 from src.graphics.theme import Theme
 from src.parsing.config import LevelConfig, GameConfig
 from src.ui.utils import scene_row
-
-
-from mazegen import MazeGenerator 
-
-# use Vector2 for game positions -> x and y are cells in the maze
-# use Map_Scene list[int[int]] for the map coordinates
-# use Game_Object (or GameObject2 with my additions) for the game objects)
-
-def get_maze(w: int, h: int, seed: int) -> list[list[int]]:
-    middle = (w // 2, h // 2)
-    mg = MazeGenerator(w, h, middle, middle, seed=seed)
-    mg.generate()
-    return mg.maze
-
-class Hud(BaseObject):
+from src.ui.gamehud.py import Hud
 
 
 class GameHud(BaseObject):
 
     def __init__(self, screen: Display, rect: Rect,
                  config: GameConfig,
-                 vocab: Vocab, assets: Assets, level_no: int) -> None:
+                 vocab: Vocab, assets: Assets) -> None:
         super().__init__(screen, rect)
-        self.maze: list[list[int]] = get_maze(config.width, config.height, config.seed)
-        self.game: Game = Game()
+        self.game: Game_Object = Game_Object()
+        self.game_data: GameData = GameData(config, assets)
+        self.maze_rect = self._get_maze_rect(screen)
         self.hud: Hud = Hud()
         self.assets: Assets = assets
-        self.maze_w: int = config.width
-        self.maze_h: int = config.height
         self.over: bool = False
 
-    
+    def _get_maze_rect(self, screen: Display) -> Rect:
+        w, h = self.game_data.level.config.width, self.game_data.level.config.height
+        cx, cy = screen.center
+        return Rect.from_center(cx, cy, w, h)
+
     def _draw_maze(self, screen: Display) -> None:
-        pixel_w = self.maze_w * 16
-        pixel_h = self.maze_h * 16
+        w, h = self.game_data.level.config.width, self.game_data.level.config.height
+        pixel_w = w * 16
+        pixel_h = h * 16
         cx, cy = screen.center
         maze_rect = Rect.from_center(cx, cy, pixel_w, pixel_h)
         ox, oy = maze_rect.x, maze_rect.y
@@ -55,9 +45,9 @@ class GameHud(BaseObject):
                 screen.draw(self.assets.tiles[cell], ox + gx * 16, oy + gy * 16)
 
     def draw(self, screen: Display) -> None:
+        self.hud.draw(screen)
         self._draw_maze(screen)
         self.game.draw(screen)
-        self.hud.draw(screen)
 
     def update(self, dt: float) -> None:
         self.game.update(dt)

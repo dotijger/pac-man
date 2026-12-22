@@ -35,3 +35,8 @@ howto_power,Big dots make the ghosts edible for a short time,Grote stippen maken
 howto_lives,You have {lives} lives. Avoid the ghosts,Je hebt {lives} levens. Ontwijk de spoken,Tu as {lives} vies. Évite les fantômes,Tienes {lives} vidas. Esquiva a los fantasmas,Du hast {lives} Leben. Weiche den Geistern aus
 howto_win,Clear all levels to win,Haal alle levels om te winnen,Termine tous les niveaux pour gagner,Supera todos los niveles para ganar,Schaffe alle Level um zu gewinnen
 howto_pause,Press Esc to pause,Druk op Esc om te pauzeren,Appuie sur Échap pour mettre en pause,Pulsa Esc para pausar,Drücke Esc zum Pausieren
+hud_lives,LIVES,LEVENS,VIES,VIDAS,LEBEN
+hud_score,SCORE,SCORE,SCORE,PUNTOS,PUNKTE
+hud_level,LEVEL,LEVEL,NIVEAU,NIVEL,LEVEL
+hud_time,TIME,TIJD,TEMPS,TIEMPO,ZEIT
+hud_pause,ESC TO PAUSE,ESC VOOR PAUZE,ÉCHAP POUR PAUSE,ESC PARA PAUSAR,ESC FÜR PAUSE

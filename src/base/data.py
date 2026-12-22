@@ -1,5 +1,6 @@
 from src.utils.score import HighScore
 from src.parsing.config import LevelConfig, GameConfig
+from src.utils.assets import Assets
 from mazegen import MazeGenerator
 from src.error import PacManError
 
@@ -26,18 +27,24 @@ class LevelData:
 
 class GameData:
 
-    def __init__(self, config: GameConfig) -> None:
+    def __init__(self, config: GameConfig, assets: Assets) -> None:
         self.config = config
         self.lives = config.lives
         self.score = HighScore()
         self.level_index = 0
         self.level = LevelData(config.levels[0])
+        self.assets: Assets = assets
+        self.timer = 0.0
 
     def next_level(self) -> bool:
         if self.level_index + 1 >= self.config.level_count:
             return False
         self.level_index += 1
         self.level = LevelData(self.config.levels[self.level_index])
+        self.timer = 0.0
         return True
+
+    def update(self, dt: float) -> None:
+        self.timer += dt
 
         
