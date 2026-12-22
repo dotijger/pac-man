@@ -3,7 +3,7 @@ from src.parsing.config import LevelConfig, GameConfig
 from mazegen import MazeGenerator
 from src.error import PacManError
 
-class Level:
+class LevelData:
 
     def __init__(self, config: LevelConfig) -> None:
         self.config = config
@@ -29,13 +29,13 @@ class GameData:
         self.lives = config.lives
         self.score = HighScore()
         self.level_index = 0
-        self.level = Level(config.levels[0])
+        self.level = LevelData(config.levels[0])
 
     def next_level(self) -> bool:
         if self.level_index + 1 >= self.config.level_count:
             return False
         self.level_index += 1
-        self.level = Level(self.config.levels[self.level_index])
+        self.level = LevelData(self.config.levels[self.level_index])
         return True
 
         
