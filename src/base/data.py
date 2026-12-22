@@ -9,6 +9,8 @@ class LevelData:
         self.config = config
         self.maze: list[list[int]]
         self._generate_maze()
+        # maybe also add amount of pacgums eaten here ?
+        # and then maybe a small function that checks whether amount pacgums eaten == amount of pacgums
 
     def _generate_maze(self) -> None:
         w = self.config.width
