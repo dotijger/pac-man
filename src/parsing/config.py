@@ -40,7 +40,7 @@ class GameConfig(BaseModel):
 
     highscore_filename: Annotated[str, safe] = Field(default="highscore", frozen=True)
     level_count: Annotated[int, safe] = Field(default=10, ge=1, frozen=True)
-    lives: Annotated[int, safe] = Field(default=3, ge=1, frozen=True)
+    lives: Annotated[int, safe] = Field(default=3, ge=1, le=5, frozen=True)
     levels: Annotated[list[LevelConfig], safe] = Field(default_factory=lambda: [LevelConfig(seed=42)])
     points_per_pacgum: Annotated[int, safe] = Field(default=10, ge=0, frozen=True)
     points_per_super_pacgum: Annotated[int, safe] = Field(default=50, ge=0, frozen=True)

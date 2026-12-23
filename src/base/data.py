@@ -1,4 +1,5 @@
-from src.utils.score import HighScore
+from src.utils.highscore import HighScore
+from src.utils.context import Context
 from src.parsing.config import LevelConfig, GameConfig
 from src.utils.assets import Assets
 from mazegen import MazeGenerator
@@ -26,25 +27,35 @@ class LevelData:
 
 
 class GameData:
+    """GameData held by both GameScene UI and Game Object.
+    Timer is a countdown, initialized at the level max time, and
+    subtracted by deltatime every update call. GameData also holds
+    the pause as the timer will not be updated when the game is paused."""
 
-    def __init__(self, config: GameConfig, assets: Assets) -> None:
+    def __init__(self, config: GameConfig, context: Context) -> None:
         self.config = config
         self.lives = config.lives
-        self.score = HighScore()
+        self.score = HighScore(self.config.highscore_filename)
         self.level_index = 0
         self.level = LevelData(config.levels[0])
-        self.assets: Assets = assets
-        self.timer = 0.0
+        self.context: Context = context
+        self.timer = float(self.level.config.level_max_time)
+        self.paused: bool = False
 
     def next_level(self) -> bool:
         if self.level_index + 1 >= self.config.level_count:
             return False
         self.level_index += 1
         self.level = LevelData(self.config.levels[self.level_index])
-        self.timer = 0.0
+        self.timer = float(self.level.config.level_max_time)
         return True
 
     def update(self, dt: float) -> None:
-        self.timer += dt
+        if not self.paused:
+            self.timer -= dt
+    
+    @property
+    def time(self) -> float:
+        return self.timer
 
         
