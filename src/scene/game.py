@@ -1,11 +1,10 @@
-from src.scene.base import Scene
+from src.base.data import GameData
+from src.base.scene import Scene
 from src.scene.manager import SceneManager
-#from src.scene.settings import SettingsScene
-#from src.scene.end import WinScene, LoseScene
 from src.ui.menu import Menu
 from src.base.object import BaseObject
+from src.utils.context import Context
 from src.utils.vocab import Vocab
-from src.utils.assets import Assets
 from src.utils.highscore import HighScore
 from src.graphics.display import Display, Surface
 from src.graphics.rect import Rect
@@ -13,116 +12,91 @@ from src.graphics import keys
 from src.graphics.theme import Theme
 from src.parsing.config import LevelConfig, GameConfig
 from src.ui.utils import scene_row
+from src.ui.gamehud import Hud
+from src.ui.maze import Maze
 
 
-from mazegen import MazeGenerator 
+class GameHud:
 
-# use Vector2 for game positions -> x and y are cells in the maze
-# use Map_Scene list[int[int]] for the map coordinates
-# use Game_Object (or GameObject2 with my additions) for the game objects)
-
-def get_maze(w: int, h: int, seed: int) -> list[list[int]]:
-    middle = (w // 2, h // 2)
-    mg = MazeGenerator(w, h, middle, middle, seed=seed)
-    mg.generate()
-    return mg.maze
-
-
-class Game(BaseObject):
-
-    def __init__(self, screen: Display, rect: Rect,
-                 config: GameConfig,
-                 vocab: Vocab, assets: Assets, level_no: int) -> None:
-        super().__init__(screen, rect)
-        self.maze: list[list[int]] = get_maze(config.width, config.height, config.seed)
-        self.assets: Assets = assets
-        self.maze_w: int = config.width
-        self.maze_h: int = config.height
+    def __init__(self, config: GameConfig, context: Context) -> None:
+        self.game_data: GameData = GameData(config, context)
+        # self.game: Game_Object = Game_Object(self.game_data)
+        self.hud: Hud = Hud(self.game_data, context)
+        self.maze: Maze = Maze(self.game_data)
         self.over: bool = False
+        self.current: int = self.game_data.level_index
 
-    
-    def _draw_maze(self, screen: Display) -> None:
-        pixel_w = self.maze_w * 16
-        pixel_h = self.maze_h * 16
-        cx, cy = screen.center
-        maze_rect = Rect.from_center(cx, cy, pixel_w, pixel_h)
-        ox, oy = maze_rect.x, maze_rect.y
-        for gy, row in enumerate(self.maze):
-            for gx, cell in enumerate(row):
-                screen.draw(self.assets.tiles[cell], ox + gx * 16, oy + gy * 16)
+    def handle_key(self, key: int) -> None:
+        pass
+        # self.game.handle_key(key)
 
     def draw(self, screen: Display) -> None:
-        screen.draw(sel)
-        self._draw_maze(screen)
+        self.hud.draw(screen)
+        self.maze.draw(screen)
+        # self.game.draw(screen)
 
     def update(self, dt: float) -> None:
-        pass
+        """Updates the game data (timer), game itself (positions etc),
+        and the hud information."""
+        self.game_data.update(dt)
+        if self.current != self.game_data.level_index:
+            self.current = self.game_data.level_index
+            self.maze = Maze(self.game_data)
+        # self.game.update(dt)
+        self.hud.update(dt)
+
 
 class GameScene(Scene):
 
     def __init__(self, manager: SceneManager) -> None:
-        super().__init__(manager) # super already assigns built = False and manager
-        self._objects: list[Object] = []
-        self.game: Game
+        super().__init__(manager)
+        self.config: GameConfig = manager.context.config
+        self.game_hud: GameHud
         self.menu: Menu
-        self.lives: int = manager.config.lives
-        self.level: int = 1
-        self.final_level: int = manager.config.level
-        self.score: HighScore = HighScore(manager.config.highscore_filename)
-        self.paused: bool = False
-        self.time: float = manager.config.level_max_time
-        self.clock: float = self.time
 
-    def out_of_time(self) -> None:
-        pass
+    @property
+    def paused(self) -> bool:
+        return self.game_hud.game_data.paused
 
-    def win(self) -> None:
-        winscene = WinScene(self.manager)
-        self.manager.push(winscene)
-        while True:
-            if winscene.set == True:
-                break
-        self.score.set_name(winscene.name)
-        self.score.add_score()
+    def pause(self) -> None:
+        self.game_hud.game_data.paused = not self.game_hud.game_data.paused
 
-    def rebuild(self) -> None:
-        self.game.next_level(self.level)
-        self.clock = self.time
-
-    def next_level(self) -> None:
-        if self.level == self.final_level:
-            self.win()
-        else:
-            self.level += 1
-            self.rebuild()
-
-    def build(self, screen: Display, theme: Theme, vocab: Vocab, assets: Assets) -> None:
-        self.game = Game(screen, self.manager.config,
-                         vocab, assets, self.level)
-
-        resume = scene_row(screen, vocab.get('pause_resume'),
-                           'play', theme.BUTTON)
-        settings = scene_row(screen, vocab.get('menu_settings'),
-                             'settings', theme.BUTTON)
-        quit_menu = scene_row(screen, vocab.get('pause_quit_menu'),
-                              'quit_menu', theme.BUTTON)
-        quit_desktop = scene_row(screen, vocab.get('pause_quit_desktop'),
-                                 'quit_full', theme.BUTTON)
+    def build(self, context: Context) -> None:
+        self.game_hud = GameHud(self.config, context)
+        s, v, t, a = context.screen, context.vocab, context.theme, context.assets
+        resume = scene_row(s, v.get('pause_resume'),
+                           'play', t.BUTTON)
+        settings = scene_row(s, v.get('menu_settings'),
+                             'settings', t.BUTTON)
+        quit_menu = scene_row(s, v.get('pause_quit_menu'),
+                              'quit_menu', t.BUTTON)
+        quit_desktop = scene_row(s, v.get('pause_quit_desktop'),
+                                 'quit_full', t.BUTTON)
         rows = [resume, settings, quit_menu, quit_desktop]
-        cx, cy = screen.center
-        self.menu = Menu(screen, cx, cy, rows, theme.MENU)
-        self.built = True
+        cx, cy = s.center
+        self.menu = Menu(s, cx, cy, rows, t.MENU)
+
+    def update(self, dt: float) -> None:
+        self.game_hud.update(dt)
+        self.menu.update(dt)
+    #def win(self) -> None:
+    #    winscene = WinScene(self.manager)
+    #    self.manager.push(winscene)
+    #   while True:
+     #       if winscene.set == True:
+     #           break
+      #  self.score.set_name(winscene.name)
+       # self.score.add_score()
 
     def handle_action(self, action: str | None) -> None:
         if action == 'pause':
-            self.paused = True
+            self.pause()
         elif action == 'play':
-            self.paused = False
+            self.pause()
         elif action == 'settings':
-            self.manager.push(SettingsScene(self.manager))
+            self.manager.push('settings')
         elif action == 'quit_menu':
-            from src.scene.menu import MenuScene
-            self.manager.replace(MenuScene(self.manager))
+            self.manager.replace('menu')
         elif action == 'quit_full':
             self.manager.pop()
 
@@ -133,36 +107,25 @@ class GameScene(Scene):
 
     def handle_click(self, pos: tuple[int, int]) -> None:
         if self.paused:
-            self.menu.handle_mouse(pos)
+            self.menu.handle_click(pos)
             self.handle_action(self.menu.take_action())
 
     def handle_key(self, key: int) -> None:
         if self.paused:
-            # do we want to be able to esc in pause menu and then go back to main menu?
-            self.menu.handle_key(key)
+            if key in keys.BACK:
+                self.handle_action('play')
+            else:
+                self.menu.handle_key(key)
+                self.handle_action(self.menu.take_action())
         else:
             if key in keys.BACK:
-                if not self.paused:
-                    self.handle_action('pause')
-                else:
-                    self.handle_action('play')
-            self.game.handle_key(key)
-
-    def update(self, dt: float) -> None:
-        self.clock -= dt
-        if self.clock <= 0.0:
-            self.out_of_time()
-        if self.game.over:
-            if self.game.won:
-                self.win()
+                self.handle_action('pause')
             else:
-                self.lose()
-        if self.paused:
-            return
-        self.game.update(dt)
+                self.game_hud.handle_key(key)
 
     def draw(self, screen: Display) -> None:
+        self.game_hud.draw(screen)
         if self.paused:
+            screen.draw_overlay(140)
+            #self.menu_title.draw(screen)
             self.menu.draw(screen)
-        self.game.draw(screen)
-

@@ -17,12 +17,15 @@ class StartScene(Scene):
     def build(self, context: Context) -> None:
         s, v, t = context.screen, context.vocab, context.theme
         cx, cy = s.center
-        title = TextObject(s, v.get('main_title'), cx, cy - 30,
+        title = TextObject(s, v.get('main_title'),
                            TextSize.HUGE, t.TITLE, t.TITLE)
-        sub = TextObject(s, v.get('subtitle'), cx, cy,
+        title.move_to(cx, cy - 30)
+        sub = TextObject(s, v.get('subtitle'),
                          TextSize.SMALL, t.HUD_TEXT, t.TEXT)
-        action = TextObject(s, v.get('common_press_key'), cx,
-                            cy + 40, TextSize.BIG, t.TEXT, t.TEXT, blink=0.5)
+        sub.move_to(cx, cy)
+        action = TextObject(s, v.get('common_press_key'),
+                            TextSize.BIG, t.TEXT, t.TEXT, blink=0.5)
+        action.move_to(cx, cy + 40)
         self._objects = [title, sub, action]
 
 

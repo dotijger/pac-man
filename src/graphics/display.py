@@ -96,6 +96,11 @@ class Display:
                 best = (x, y)
         return best
 
+    def draw_overlay(self, opacity: int) -> None:
+        overlay = pg.Surface((LW * self._scale, LH * self._scale), pg.SRCALPHA)
+        overlay.fill((0, 0, 0, opacity))
+        self._screen.blit(overlay, (0, 0))
+
     def draw_centered_text(self,
                            text: str,
                            cx: int,

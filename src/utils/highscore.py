@@ -36,6 +36,10 @@ class HighScore:
         except ValidationError as e:
             raise HighScoreError(f"Highscore file {self._path} "
                                  f"has an invalid format: {e}") from e
+    
+    @property
+    def points(self) -> int:
+        return self._score
 
     def used(self, name: str) -> bool:
         """Returns True/False depending on if the name is already used

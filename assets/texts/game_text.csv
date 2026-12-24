@@ -28,3 +28,15 @@ enter_name,Enter your name:,Voer je naam in:,Entrez votre nom :,Introduce tu nom
 common_on,On,Aan,Oui,Sí,An
 common_off,Off,Uit,Non,No,Aus
 common_back,Back,Terug,Retour,Volver,Zurück
+howto_title,How to play,Speluitleg,Comment jouer,Cómo jugar,Spielanleitung
+howto_move,Move with the arrow keys or WASD,Beweeg met de pijltjestoetsen of WASD,Déplace-toi avec les flèches ou WASD,Muévete con las flechas o WASD,Bewege dich mit den Pfeiltasten oder WASD
+howto_eat,Eat all the dots to clear the level,Eet alle stippen om het level te halen,Mange toutes les pastilles pour finir le niveau,Cómete todos los puntos para pasar de nivel,Friss alle Punkte um das Level zu schaffen
+howto_power,Big dots make the ghosts edible for a short time,Grote stippen maken de spoken tijdelijk eetbaar,Les grosses pastilles rendent les fantômes vulnérables,Los puntos grandes vuelven vulnerables a los fantasmas,Große Punkte machen die Geister kurz verwundbar
+howto_lives,You have {lives} lives. Avoid the ghosts,Je hebt {lives} levens. Ontwijk de spoken,Tu as {lives} vies. Évite les fantômes,Tienes {lives} vidas. Esquiva a los fantasmas,Du hast {lives} Leben. Weiche den Geistern aus
+howto_win,Clear all levels to win,Haal alle levels om te winnen,Termine tous les niveaux pour gagner,Supera todos los niveles para ganar,Schaffe alle Level um zu gewinnen
+howto_pause,Press Esc to pause,Druk op Esc om te pauzeren,Appuie sur Échap pour mettre en pause,Pulsa Esc para pausar,Drücke Esc zum Pausieren
+hud_lives,LIVES,LEVENS,VIES,VIDAS,LEBEN
+hud_score,SCORE,SCORE,SCORE,PUNTOS,PUNKTE
+hud_level,LEVEL,LEVEL,NIVEAU,NIVEL,LEVEL
+hud_time,TIME,TIJD,TEMPS,TIEMPO,ZEIT
+hud_pause,ESC TO PAUSE,ESC VOOR PAUZE,ÉCHAP POUR PAUSE,ESC PARA PAUSAR,ESC FÜR PAUSE

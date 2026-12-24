@@ -57,8 +57,7 @@ class SceneManager:
         scene = self._make(name, kwargs)
         self.pending.append(lambda: self._push(scene))
 
-    def pop(self, name: str, **kwargs: Any) -> None:
-        scene = self._make(name, kwargs)
+    def pop(self) -> None:
         self.pending.append(lambda: self._pop())
 
     def replace(self, name: str, **kwargs: Any) -> None:

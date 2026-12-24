@@ -27,7 +27,7 @@ class ButtonObject(BaseObject):
         if h is None:
             h = screen.text_render.height(size) + edge
         super().__init__(Rect.from_center(0, 0, w, h))
-        self.text = TextObject(screen, label, 0, 0, size,
+        self.text = TextObject(screen, label, size,
                                theme.TEXT, theme.TEXT_FOCUS)
         self.theme = theme
         self.focused = False

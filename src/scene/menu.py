@@ -144,17 +144,16 @@ class MenuScene(Scene):
         self.menu = Menu(s, cx, cy, rows, t.MENU, 'quit')
         self._objects.append(MenuAnimation(self.menu.rect))
         self._objects[0].build(context)
-        self.built = True
 
     def handle_action(self, action: str | None) -> None:
         if action == 'game':
-            self.manager.replace(GameScene(self.manager))
+            self.manager.replace('game')
         elif action == 'how to':
-            self.manager.replace(InstructionScene)
+            self.manager.push('howto')
         elif action == 'main_settings':
-            self.manager.replace(SettingsScene)
+            self.manager.push('settings')
         elif action == 'score':
-            self.manager.replace(ScoreScene)
+            self.manager.push('score')
         elif action == 'quit':
             self.manager.pop()
         else:
